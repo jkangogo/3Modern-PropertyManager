@@ -26,12 +26,14 @@ import com.threemsystems.rentmanager.spinnerItems;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Invoices extends AppCompatActivity {
+    private static final String ACTION_REMOVE = "Remove invoice";
     Spinner spnTenant, spnAction;
     ArrayList<spinnerItems> tenantspinnerlist = new ArrayList<>();
     ArrayList<HashMap<String, String>> tenantInvoiceList = new ArrayList<>();
@@ -52,7 +54,7 @@ public class Invoices extends AppCompatActivity {
         table.setColumns(
                 ReportColumn.center("#", "#", 48),
                 ReportColumn.of("month", "Month", 100),
-                ReportColumn.of("id_no", "ID No.", 110),
+                ReportColumn.of("id_no", "Phone No.", 120),
                 ReportColumn.of("names", "Names", 150),
                 ReportColumn.of("property", "Property", 120),
                 ReportColumn.of("unit", "Unit", 100),
@@ -88,7 +90,7 @@ public class Invoices extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
-        ReportSupport.bindPdfActions(spnAction, new AdapterView.OnItemSelectedListener() {
+        ReportSupport.bindRecordActions(spnAction, new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 handleAction(ReportSupport.selectedAction(parent));
@@ -97,7 +99,7 @@ public class Invoices extends AppCompatActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
             }
-        });
+        }, ACTION_REMOVE);
 
         Config conf = Config.getInstance();
         StringRequest tenants = new FormRequest(conf.getSERVERURL() + "list_tenantidnamebyowner.php",
@@ -147,14 +149,14 @@ public class Invoices extends AppCompatActivity {
 
     private void bindInvoices(JSONArray rows) {
         tenantInvoiceList.clear();
-        float total = 0f;
+        BigDecimal total = BigDecimal.ZERO;
         for (int i = 0; i < rows.length(); i++) {
             JSONObject json = rows.optJSONObject(i);
             if (json == null) {
                 continue;
             }
             String invoiced = ReportSupport.opt(json, "totalamount_invoiced", "rent_payable");
-            total += ReportSupport.moneyValue(invoiced);
+            total = total.add(ReportSupport.moneyAmount(invoiced));
             HashMap<String, String> item = new HashMap<>();
             item.put("#", String.valueOf(i + 1));
             item.put("month", json.optString("invoice_month"));
@@ -165,6 +167,7 @@ public class Invoices extends AppCompatActivity {
             item.put("rent", ReportSupport.money(json.optString("rent_payable")));
             item.put("services", ReportSupport.money(json.optString("servicefee")));
             item.put("invoiced", ReportSupport.money(invoiced));
+            item.put("invoice_id", json.optString("invoice_id"));
             tenantInvoiceList.add(item);
         }
         if (!tenantInvoiceList.isEmpty()) {
@@ -177,14 +180,32 @@ public class Invoices extends AppCompatActivity {
             footer.put("unit", "");
             footer.put("rent", "");
             footer.put("services", "");
-            footer.put("invoiced", ReportSupport.money(String.valueOf(total)));
+            footer.put("invoiced", ReportSupport.money(total));
             ReportSupport.markFooter(footer);
             tenantInvoiceList.add(footer);
         }
         table.setRows(tenantInvoiceList);
     }
 
+    private void removeSelected() {
+        HashMap<String, String> row = table.selectedRow();
+        if (row == null || !ReportSupport.filled(row.get("invoice_id"))) {
+            UiNotifier.snack(this, "Tap the invoice you want to remove first.");
+            return;
+        }
+        ReportSupport.confirmAndPost(this, "Remove invoice",
+                "Remove the " + row.get("month") + " invoice of KES " + row.get("invoiced") + " for " + row.get("names")
+                        + "? The amount is taken off the tenant's balance. This cannot be undone.",
+                "Remove", "save_removeinvoice.php",
+                new String[]{"invoice_id"}, new String[]{row.get("invoice_id")},
+                "Could not remove the invoice.", this::loadInvoices);
+    }
+
     private void handleAction(String action) {
+        if (ACTION_REMOVE.equals(action)) {
+            removeSelected();
+            return;
+        }
         if (tenantInvoiceList.isEmpty()) {
             UiNotifier.snack(this, "Please load at least one invoice.");
             return;

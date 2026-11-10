@@ -39,6 +39,7 @@ public class AddPayment extends AppCompatActivity {
         progressBar = findViewById(R.id.paymentaddprogress);
 
         DateUi.bindPicker(this, payDate, iso -> Payment_date = iso);
+        ReportSupport.bindMoney(Amount);
         ReportSupport.bindChoices(PaymentMode, "M-Pesa", "Cash", "Bank Transfer");
         ReportSupport.onItem(property_spinner, item -> {
             propertycode = item.getId();
@@ -52,22 +53,24 @@ public class AddPayment extends AppCompatActivity {
         });
         ReportSupport.onItem(tenant_spinner, item -> {
             tenantid = item.getId();
-            tenantname = item.getName();
+            tenantname = ReportSupport.filled(item.getId()) ? item.getName() : "";
         });
+        ReportSupport.loadUnits(this, "", unit_spinner, unitspinnerlist);
+        ReportSupport.loadTenantsForUnit(this, "", tenant_spinner, tenantpinnerlist);
         ReportSupport.loadOwnerProperties(this, property_spinner, propertyspinnerlist);
 
         Reset.setOnClickListener(v -> {
-            payDate.setText("");
-            Amount.setText("");
-            mpesacode.setText("");
-            bankref.setText("");
+                payDate.setText("");
+                Amount.setText("");
+                mpesacode.setText("");
+                bankref.setText("");
         });
         Close.setOnClickListener(v -> finish());
         Save.setOnClickListener(v -> save());
     }
 
     private void save() {
-        String amount = ReportSupport.text(Amount);
+        String amount = ReportSupport.moneyInput(Amount);
         String mode = ReportSupport.selectedText(PaymentMode);
         if (!ReportSupport.filled(Payment_date, tenantid, tenantname, propertycode, unitcode, amount, mode)) {
             UiNotifier.snack(this, "All fields are required.");

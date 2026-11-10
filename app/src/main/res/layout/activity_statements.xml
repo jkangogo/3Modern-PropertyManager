@@ -202,7 +202,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:fontFamily="sans-serif-medium"
-                android:textColor="@color/teal_800"
+                android:textColor="@color/table_header_text"
                 android:textSize="12sp"
                 android:text="Choose Statements or Debt Summary." />
         </LinearLayout>

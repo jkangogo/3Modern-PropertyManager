@@ -37,33 +37,36 @@ public class JounalEntry extends AppCompatActivity {
         progressBar = findViewById(R.id.paymentaddprogress);
 
         DateUi.bindPicker(this, journaDate, iso -> Action_date = iso);
+        ReportSupport.bindMoney(amount);
         ReportSupport.bindChoices(Reason_spn, "Old Balance", "Over Payment", "Under Payment", "Bounced Pay");
         ReportSupport.onItem(property, item -> {
             propertycode = item.getId();
-            unitspinnerlist.clear();
+                unitspinnerlist.clear();
             ReportSupport.loadUnits(JounalEntry.this, propertycode, propertyUnit, unitspinnerlist);
         });
         ReportSupport.onItem(propertyUnit, item -> {
             unitcode = item.getId();
-            tenantpinnerlist.clear();
+                tenantpinnerlist.clear();
             ReportSupport.loadTenantsForUnit(JounalEntry.this, unitcode, Tenant, tenantpinnerlist);
         });
         ReportSupport.onItem(Tenant, item -> {
             tenantid = item.getId();
-            tenantname = item.getName();
+            tenantname = ReportSupport.filled(item.getId()) ? item.getName() : "";
         });
+        ReportSupport.loadUnits(this, "", propertyUnit, unitspinnerlist);
+        ReportSupport.loadTenantsForUnit(this, "", Tenant, tenantpinnerlist);
         ReportSupport.loadOwnerProperties(this, property, propertyspinnerlist);
 
         reset.setOnClickListener(v -> {
-            amount.setText("");
-            journaDate.setText("");
+                amount.setText("");
+                journaDate.setText("");
         });
         close.setOnClickListener(v -> finish());
         save.setOnClickListener(v -> save());
     }
 
     private void save() {
-        String payAmount = ReportSupport.text(amount);
+        String payAmount = ReportSupport.moneyInput(amount);
         String reason = ReportSupport.selectedText(Reason_spn);
         if (!ReportSupport.filled(Action_date, tenantid, tenantname, propertycode, unitcode, payAmount, reason)) {
             UiNotifier.snack(this, "All fields are required.");

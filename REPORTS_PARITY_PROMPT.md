@@ -34,7 +34,7 @@ Stores call `server/list_*.php` with **GET** params and read JSON `{ "items": [ 
 `/Users/kangogojoel/StudioProjects/3modernsystems-server/threepmobileserver-src/`  
 Most `select_*.php` scripts use **`$_POST`** (some also need query-string because of how the app sends params). JSON is `{ "result": [ ... ] }`. TCPDF printers already exist here: `printPaymentReceipt.php`, `printTenantPayments.php`, `printTenancyStatement.php`, `printTenancyDebts.php`, `printTenancyHistory.php`, `printTenantsInvoices.php`. Copy any missing printers from `threepmanager-server-src` (e.g. `printExpenses.php`, `printTenantsInvoiceItems.php`) into the mobile server and keep TCPDF includes as `$_SERVER['DOCUMENT_ROOT'].'/tcpdf/...'`.
 
-**Do not** rewrite `db.php` credentials. **Do not** commit `db.php`. After PHP edits, say exactly which files to `scp` back to `/var/www/html/threepmobileserver/` on `212.71.251.143`.
+**Do not** rewrite `db.php` credentials. **Do not** commit `db.php`. After PHP edits, say exactly which files to `scp` back to `/var/www/html/threepmobileserver/` on `76.58.126.125`.
 
 ## How the web system loads a report (you must replicate this loop)
 

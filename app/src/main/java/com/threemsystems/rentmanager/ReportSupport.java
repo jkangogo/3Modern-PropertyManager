@@ -3,6 +3,8 @@ package com.threemsystems.rentmanager;
 import android.app.Activity;
 import android.content.Context;
 import android.net.Uri;
+import android.text.InputFilter;
+import android.text.InputType;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -16,15 +18,36 @@ import com.android.volley.toolbox.StringRequest;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public final class ReportSupport {
-    private static final DecimalFormat MONEY = new DecimalFormat("#,##0.00");
+    private static final BigDecimal ZERO = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+    private static final DecimalFormat MONEY;
+    private static final InputFilter TWO_DECIMALS = (source, start, end, dest, dstart, dend) -> {
+        String next = dest.subSequence(0, dstart).toString()
+                + source.subSequence(start, end)
+                + dest.subSequence(dend, dest.length());
+        if (next.isEmpty() || next.matches("\\d{0,12}(\\.\\d{0,2})?")) {
+            return null;
+        }
+        return "";
+    };
+
+    static {
+        DecimalFormatSymbols symbols = DecimalFormatSymbols.getInstance(Locale.US);
+        MONEY = new DecimalFormat("#,##0.00", symbols);
+        MONEY.setRoundingMode(RoundingMode.HALF_UP);
+        MONEY.setParseBigDecimal(true);
+    }
 
     private ReportSupport() {}
 
@@ -134,13 +157,13 @@ public final class ReportSupport {
     }
 
     public static ArrayAdapter<spinnerItems> spinnerAdapter(Context context, List<spinnerItems> items) {
-        ArrayAdapter<spinnerItems> adapter = new ArrayAdapter<>(context, R.layout.item_spinner, items);
+        ArrayAdapter<spinnerItems> adapter = new ArrayAdapter<>(context, R.layout.item_spinner, android.R.id.text1, items);
         adapter.setDropDownViewResource(R.layout.item_spinner_dropdown);
         return adapter;
     }
 
     public static ArrayAdapter<String> stringAdapter(Context context, List<String> items) {
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(context, R.layout.item_spinner, items);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(context, R.layout.item_spinner, android.R.id.text1, items);
         adapter.setDropDownViewResource(R.layout.item_spinner_dropdown);
         return adapter;
     }
@@ -155,17 +178,66 @@ public final class ReportSupport {
     }
 
     public static String money(String raw) {
-        return MONEY.format(moneyValue(raw));
+        if (raw == null) {
+            return MONEY.format(ZERO);
+        }
+        String trimmed = raw.trim();
+        if ("-".equals(trimmed) || trimmed.isEmpty()) {
+            return trimmed;
+        }
+        return money(moneyAmount(raw));
+    }
+
+    public static String money(BigDecimal amount) {
+        if (amount == null) {
+            return MONEY.format(ZERO);
+        }
+        return MONEY.format(amount.setScale(2, RoundingMode.HALF_UP));
     }
 
     public static float moneyValue(String raw) {
+        return moneyAmount(raw).floatValue();
+    }
+
+    public static BigDecimal moneyAmount(String raw) {
         if (raw == null) {
-            return 0f;
+            return ZERO;
+        }
+        String cleaned = raw.replace(",", "").replace(" ", "").trim();
+        if (cleaned.isEmpty() || "null".equalsIgnoreCase(cleaned) || "-".equals(cleaned)) {
+            return ZERO;
         }
         try {
-            return Float.parseFloat(raw.replace(",", "").trim());
+            return new BigDecimal(cleaned).setScale(2, RoundingMode.HALF_UP);
         } catch (Exception e) {
-            return 0f;
+            return ZERO;
+        }
+    }
+
+    public static String moneyPlain(String raw) {
+        return moneyAmount(raw).toPlainString();
+    }
+
+    public static String moneyInput(EditText field) {
+        String value = text(field);
+        return filled(value) ? moneyPlain(value) : "";
+    }
+
+    public static void bindMoney(EditText... fields) {
+        if (fields == null) {
+            return;
+        }
+        for (EditText field : fields) {
+            if (field == null) {
+                continue;
+            }
+            field.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+            field.setFilters(new InputFilter[]{TWO_DECIMALS});
+            field.setOnFocusChangeListener((view, hasFocus) -> {
+                if (!hasFocus && filled(text(field))) {
+                    field.setText(moneyPlain(text(field)));
+                }
+            });
         }
     }
 
@@ -315,6 +387,40 @@ public final class ReportSupport {
         bindActionSpinner(spinner, Arrays.asList("Download PDF", "Share"), listener);
     }
 
+    /** PDF actions followed by record actions such as "Invalidate payment". */
+    public static void bindRecordActions(Spinner spinner, AdapterView.OnItemSelectedListener listener, String... extra) {
+        ArrayList<String> actions = new ArrayList<>(Arrays.asList("Download PDF", "Share"));
+        if (extra != null) {
+            actions.addAll(Arrays.asList(extra));
+        }
+        bindActionSpinner(spinner, actions, listener);
+    }
+
+    /** Ask the user to confirm, post to a mobile endpoint, show its message, then run onDone on success. */
+    public static void confirmAndPost(Activity activity, String title, String message, String confirmLabel,
+                                      String endpoint, String[] field, String[] data, String fail, Runnable onDone) {
+        new androidx.appcompat.app.AlertDialog.Builder(activity)
+                .setTitle(title)
+                .setMessage(message)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton(confirmLabel, (dialog, which) -> ApiClient.get().post(activity,
+                        Config.getInstance().getSERVERURL() + endpoint, field, data, new ApiClient.Callback() {
+                            @Override
+                            public void onSuccess(String result) {
+                                UiNotifier.snack(activity, UiNotifier.userMessage(result, fail));
+                                if (UiNotifier.jsonSuccess(result) && onDone != null) {
+                                    onDone.run();
+                                }
+                            }
+
+                            @Override
+                            public void onError(String error) {
+                                UiNotifier.snack(activity, error);
+                            }
+                        }))
+                .show();
+    }
+
     public static boolean isDownloadAction(String action) {
         return action != null && action.toLowerCase(java.util.Locale.US).contains("download");
     }
@@ -368,19 +474,27 @@ public final class ReportSupport {
     public static void loadOwnerProperties(Activity activity, Spinner spinner, List<spinnerItems> items) {
         loadRows(activity, Config.getInstance().getSERVERURL() + "list_properties.php",
                 "owner_id", SessionManager.get(activity).getOwnerId(),
-                rows -> fillSpinner(spinner, items, rows, "property_code", "property_name"));
+                rows -> fillNamed(spinner, items, rows, "property_code", "property_name", "Select property"));
     }
 
     public static void loadUnits(Activity activity, String propertyCode, Spinner spinner, List<spinnerItems> items) {
+        if (!filled(propertyCode)) {
+            fillNamed(spinner, items, new JSONArray(), "unit_code", "unit_name", "Select unit");
+            return;
+        }
         loadRows(activity, Config.getInstance().getSERVERURL() + "list_propertyunits.php",
                 "property_code", propertyCode,
-                rows -> fillSpinner(spinner, items, rows, "unit_code", "unit_name"));
+                rows -> fillNamed(spinner, items, rows, "unit_code", "unit_name", "Select unit"));
     }
 
     public static void loadTenantsForUnit(Activity activity, String unitCode, Spinner spinner, List<spinnerItems> items) {
+        if (!filled(unitCode)) {
+            fillNamed(spinner, items, new JSONArray(), "tenant_identifier", "tenant_name", "Select tenant");
+            return;
+        }
         loadRows(activity, Config.getInstance().getSERVERURL() + "list_tenantidname.php",
                 "unit_code", unitCode,
-                rows -> fillSpinner(spinner, items, rows, "tenant_identifier", "tenant_name"));
+                rows -> fillNamed(spinner, items, rows, "tenant_identifier", "tenant_name", "Select tenant"));
     }
 
     public static String text(EditText field) {

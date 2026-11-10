@@ -41,6 +41,7 @@ public class AddUnitService extends AppCompatActivity {
         progressBar = findViewById(R.id.unitserviceaddprogress);
 
         DateUi.bindPicker(this, service_monthText, iso -> service_month = iso);
+        ReportSupport.bindMoney(previousreadEdit, currentRead, etConsumption, etRate, etServiceCost);
         ReportSupport.bindChoices(Status, "Active", "Inactive");
         ReportSupport.onItem(property_spinner, item -> {
             propertycode = item.getId();
@@ -48,18 +49,20 @@ public class AddUnitService extends AppCompatActivity {
         });
         ReportSupport.onItem(propertyunit_spinner, item -> unitcode = item.getId());
         ReportSupport.onItem(servicetype_spinner, item -> servicetypecode = item.getId());
+        ReportSupport.loadUnits(this, "", propertyunit_spinner, unitspinnerlist);
         ReportSupport.loadOwnerProperties(this, property_spinner, spinnerlist);
         ReportSupport.loadRows(this, Config.getInstance().getSERVERURL() + "list_rentalservices.php",
                 "property_code", "",
-                rows -> ReportSupport.fillSpinner(servicetype_spinner, servicespinnerlist, rows, "rental_service_code", "rental_service_name"));
+                rows -> ReportSupport.fillNamed(servicetype_spinner, servicespinnerlist, rows,
+                        "rental_service_code", "rental_service_name", "Select service"));
 
         Reset.setOnClickListener(v -> {
-            previousreadEdit.setText("");
-            currentRead.setText("");
-            etConsumption.setText("");
-            etRate.setText("");
-            etServiceCost.setText("");
-            service_monthText.setText("");
+				previousreadEdit.setText("");
+				currentRead.setText("");
+				etConsumption.setText("");
+				etRate.setText("");
+				etServiceCost.setText("");
+				service_monthText.setText("");               
         });
         Close.setOnClickListener(v -> finish());
         Save.setOnClickListener(v -> save());
@@ -67,18 +70,18 @@ public class AddUnitService extends AppCompatActivity {
 
     private void save() {
         String billedDate = ReportSupport.filled(service_month) ? service_month : ReportSupport.text(service_monthText);
-        String type = ReportSupport.filled(servicetypecode) ? servicetypecode : ReportSupport.selectedText(servicetype_spinner);
+        String type = servicetypecode;
         String status = ReportSupport.selectedText(Status);
-        String cost = ReportSupport.text(etServiceCost);
-        if (!ReportSupport.filled(status, propertycode, unitcode, cost, billedDate)) {
+        String cost = ReportSupport.moneyInput(etServiceCost);
+        if (!ReportSupport.filled(status, propertycode, unitcode, type, cost, billedDate)) {
             UiNotifier.snack(this, "All fields are required.");
             return;
         }
         ReportSupport.submit(this, progressBar, Save, "save_new_unitservice.php",
                 new String[]{"Property_code", "Unit_code", "previousread", "currentread", "consumption",
                         "service_date", "rate", "service_cost", "status", "servicetype"},
-                new String[]{propertycode, unitcode, ReportSupport.text(previousreadEdit), ReportSupport.text(currentRead),
-                        ReportSupport.text(etConsumption), billedDate, ReportSupport.text(etRate), cost, status, type},
+                new String[]{propertycode, unitcode, ReportSupport.moneyInput(previousreadEdit), ReportSupport.moneyInput(currentRead),
+                        ReportSupport.moneyInput(etConsumption), billedDate, ReportSupport.moneyInput(etRate), cost, status, type},
                 "Unit service saved.", "Could not save the unit service.");
     }
 }

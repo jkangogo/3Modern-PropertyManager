@@ -102,7 +102,7 @@
                             android:id="@+id/etPaymentAmountAdd"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="numberDecimal"
+                            android:inputType="numberDecimal" android:digits="0123456789."
                             android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
 

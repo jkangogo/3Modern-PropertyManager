@@ -27,6 +27,8 @@ public final class ReportTableHost {
         list.setLayoutManager(new LinearLayoutManager(activity));
         list.setAdapter(adapter);
         list.setHasFixedSize(false);
+        list.setClipChildren(false);
+        list.setClipToPadding(false);
     }
 
     public static ReportTableHost attach(Activity activity) {
@@ -51,7 +53,11 @@ public final class ReportTableHost {
         columns = next == null ? new ArrayList<>() : new ArrayList<>(next);
         adapter.setColumns(columns);
         header.removeAllViews();
-        for (ReportColumn column : columns) {
+        header.setClipToPadding(false);
+        header.setClipChildren(false);
+        header.setPadding(dp(12), 0, dp(16), 0);
+        for (int i = 0; i < columns.size(); i++) {
+            ReportColumn column = columns.get(i);
             TextView title = new TextView(header.getContext());
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     dp(column.widthDp), ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -63,8 +69,9 @@ public final class ReportTableHost {
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
             title.setLetterSpacing(0.04f);
             title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD);
-            title.setPadding(dp(8), dp(12), dp(8), dp(12));
-            title.setMaxLines(2);
+            title.setPadding(dp(8), dp(12), column.money ? dp(12) : dp(8), dp(12));
+            title.setMaxLines(1);
+            title.setEllipsize(android.text.TextUtils.TruncateAt.END);
             header.addView(title);
         }
     }

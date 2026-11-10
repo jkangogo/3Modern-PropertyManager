@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# local backups (database dump and server archives) - never commit
+/pmanager-2026-11-10/
+# Word lock files
+~$*

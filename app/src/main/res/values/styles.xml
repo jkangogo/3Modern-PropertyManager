@@ -120,12 +120,15 @@
 
     <style name="Widget.PManager.FilterSpinner">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">44dp</item>
-        <item name="android:background">@drawable/bg_filter_field</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_spinner</item>
         <item name="android:paddingStart">8dp</item>
         <item name="android:paddingEnd">8dp</item>
-        <item name="android:popupBackground">@color/surface</item>
+        <item name="android:popupBackground">@drawable/bg_spinner_popup</item>
         <item name="android:spinnerMode">dropdown</item>
+        <item name="android:overlapAnchor">false</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
+        <item name="android:dropDownWidth">match_parent</item>
     </style>
 
     <style name="Widget.PManager.FormCaption">

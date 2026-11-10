@@ -26,6 +26,7 @@ import com.threemsystems.rentmanager.spinnerItems;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -34,14 +35,15 @@ import java.util.Map;
 public class Payments extends AppCompatActivity {
     Spinner spnProperty, spnUnit, spnTenant, spnAction;
     ArrayList<spinnerItems> propertyspinnerlist = new ArrayList<>();
-    ArrayList<spinnerItems> unitspinnerlist = new ArrayList<>();
-    ArrayList<spinnerItems> tenantpinnerlist = new ArrayList<>();
+	ArrayList<spinnerItems> unitspinnerlist = new ArrayList<>();
+	ArrayList<spinnerItems> tenantpinnerlist = new ArrayList<>(); 
     ArrayList<HashMap<String, String>> paymentList = new ArrayList<>();
     String startdate, enddate, ownerId;
     String propertycode = "";
     String unitcode = "";
     Config conf = Config.getInstance();
     ReportTableHost table;
+    private static final String ACTION_INVALIDATE = "Invalidate payment";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,10 +53,10 @@ public class Payments extends AppCompatActivity {
 
         EditText dateFrom = findViewById(R.id.datefrm);
         EditText dateTo = findViewById(R.id.datetu);
-        spnProperty = findViewById(R.id.spnprty);
-        spnUnit = findViewById(R.id.spnunt);
-        spnTenant = findViewById(R.id.spntnt);
-        spnAction = findViewById(R.id.spnact);
+         spnProperty = findViewById(R.id.spnprty);
+         spnUnit = findViewById(R.id.spnunt);
+         spnTenant = findViewById(R.id.spntnt);
+         spnAction = findViewById(R.id.spnact);
         ownerId = SessionManager.get(this).getOwnerId();
         table = ReportTableHost.attach(this).setEmpty("No payments in this range.");
         table.setColumns(
@@ -62,7 +64,7 @@ public class Payments extends AppCompatActivity {
                 ReportColumn.of("date", "Date", 100),
                 ReportColumn.of("mpesa", "M-Pesa Code", 120),
                 ReportColumn.of("ref", "Ref.No", 100),
-                ReportColumn.of("id_no", "ID No.", 110),
+                ReportColumn.of("id_no", "Phone No.", 120),
                 ReportColumn.of("property", "Property", 130),
                 ReportColumn.of("unit", "Unit", 90),
                 ReportColumn.of("tenant", "Tenant", 150),
@@ -73,12 +75,12 @@ public class Payments extends AppCompatActivity {
         table.setListener((position, row) -> {
         });
 
-        Calendar cal = Calendar.getInstance();
-        cal.add(Calendar.DATE, -1);
+		Calendar cal = Calendar.getInstance();
+		cal.add(Calendar.DATE, -1);
         enddate = DateUi.format(cal);
         dateTo.setText(enddate);
-        Calendar c = Calendar.getInstance();
-        c.add(Calendar.MONTH, -1);
+		Calendar c = Calendar.getInstance();
+		c.add(Calendar.MONTH, -1);
         startdate = DateUi.format(c);
         dateFrom.setText(startdate);
 
@@ -90,8 +92,8 @@ public class Payments extends AppCompatActivity {
             enddate = iso;
             loadPayments();
         });
-
-        spnProperty.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        
+		spnProperty.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 spinnerItems selected = ReportSupport.selected(parent);
@@ -107,7 +109,7 @@ public class Payments extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
-        spnUnit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+		spnUnit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 spinnerItems selected = ReportSupport.selected(parent);
@@ -133,7 +135,7 @@ public class Payments extends AppCompatActivity {
             }
         });
 
-        ReportSupport.bindPdfActions(spnAction, new AdapterView.OnItemSelectedListener() {
+        ReportSupport.bindRecordActions(spnAction, new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 handleAction(ReportSupport.selectedAction(parent));
@@ -142,7 +144,7 @@ public class Payments extends AppCompatActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
             }
-        });
+        }, ACTION_INVALIDATE);
 
         getspinnerData(conf.getSERVERURL() + "list_properties.php", ownerId, "owner_id", "properties");
     }
@@ -173,8 +175,8 @@ public class Payments extends AppCompatActivity {
                     bindPayments(ReportSupport.resultArray(response));
                 },
                 error -> VolleyErrors.show(Payments.this, error)) {
-            @Override
-            protected Map<String, String> getParams() throws AuthFailureError {
+        @Override
+        protected Map<String, String> getParams() throws AuthFailureError {
                 Map<String, String> map = new HashMap<>();
                 map.put("ownerid", ownerId);
                 map.put("startdate", startdate);
@@ -182,9 +184,9 @@ public class Payments extends AppCompatActivity {
                 map.put("pcode", propertycode == null ? "" : propertycode);
                 map.put("ucode", unitcode == null ? "" : unitcode);
                 map.put("id", tenantId());
-                return map;
-            }
-        };
+            return map;
+        }
+    };	
         ReportSupport.enqueue(this, request);
     }
 
@@ -204,7 +206,7 @@ public class Payments extends AppCompatActivity {
     }
 
     private void bindPayments(JSONArray rows) {
-        float total = 0f;
+        BigDecimal total = BigDecimal.ZERO;
         paymentList.clear();
         for (int i = 0; i < rows.length(); i++) {
             JSONObject json = rows.optJSONObject(i);
@@ -213,7 +215,7 @@ public class Payments extends AppCompatActivity {
             }
             boolean validPay = !"Invalid".equalsIgnoreCase(json.optString("validity"));
             if (validPay) {
-                total += ReportSupport.moneyValue(json.optString("payment_amount"));
+                total = total.add(ReportSupport.moneyAmount(json.optString("payment_amount")));
             }
             HashMap<String, String> item = new HashMap<>();
             item.put("#", String.valueOf(i + 1));
@@ -241,7 +243,7 @@ public class Payments extends AppCompatActivity {
             totalRow.put("unit", "");
             totalRow.put("tenant", "TOTAL");
             totalRow.put("mode", "");
-            totalRow.put("amount", ReportSupport.money(String.valueOf(total)));
+            totalRow.put("amount", ReportSupport.money(total));
             totalRow.put("validity", "");
             ReportSupport.markFooter(totalRow);
             paymentList.add(totalRow);
@@ -249,7 +251,29 @@ public class Payments extends AppCompatActivity {
         table.setRows(paymentList);
     }
 
+    private void invalidateSelected() {
+        HashMap<String, String> row = table.selectedRow();
+        if (row == null || !ReportSupport.filled(row.get("payment_id"))) {
+            UiNotifier.snack(this, "Tap the payment you want to invalidate first.");
+            return;
+        }
+        if ("Invalid".equalsIgnoreCase(row.get("validity"))) {
+            UiNotifier.snack(this, "This payment is already invalid.");
+            return;
+        }
+        ReportSupport.confirmAndPost(this, "Invalidate payment",
+                "Invalidate the payment of KES " + row.get("amount") + " by " + row.get("tenant")
+                        + " on " + row.get("date") + "? The amount is added back to the tenant's balance. This cannot be undone.",
+                "Invalidate", "save_invalidatepayment.php",
+                new String[]{"payment_id"}, new String[]{row.get("payment_id")},
+                "Could not invalidate the payment.", this::loadPayments);
+    }
+
     private void handleAction(String action) {
+        if (ACTION_INVALIDATE.equals(action)) {
+            invalidateSelected();
+            return;
+        }
         if (paymentList.isEmpty()) {
             UiNotifier.snack(this, "There are no records to print.");
             return;

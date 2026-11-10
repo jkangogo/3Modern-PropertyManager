@@ -25,7 +25,7 @@
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Tenant" />
                     <Spinner android:id="@+id/spnTenant" style="@style/Widget.PManager.FilterSpinner" />
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Amount">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Journal date" />
                     <EditText android:id="@+id/dteJournalDate" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Select date" />

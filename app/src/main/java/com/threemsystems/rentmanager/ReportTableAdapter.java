@@ -1,6 +1,7 @@
 package com.threemsystems.rentmanager;
 
 import android.graphics.Typeface;
+import android.os.Build;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -64,8 +66,9 @@ public class ReportTableAdapter extends RecyclerView.Adapter<ReportTableAdapter.
         root.setOrientation(LinearLayout.HORIZONTAL);
         root.setGravity(android.view.Gravity.CENTER_VERTICAL);
         root.setBackgroundResource(R.drawable.bg_list_row);
-        int pad = dp(parent, 8);
-        root.setPadding(pad, pad, pad, pad);
+        root.setClipToPadding(false);
+        root.setClipChildren(false);
+        root.setPadding(dp(parent, 12), dp(parent, 10), dp(parent, 16), dp(parent, 10));
         RecyclerView.LayoutParams params = new RecyclerView.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.bottomMargin = dp(parent, 6);
@@ -123,10 +126,13 @@ public class ReportTableAdapter extends RecyclerView.Adapter<ReportTableAdapter.
                 ReportColumn column = columns.get(i);
                 TextView cell = (TextView) root.getChildAt(i);
                 String value = row.get(column.key);
+                if (column.money && ReportSupport.filled(value)) {
+                    value = ReportSupport.money(value);
+                }
                 cell.setText(value == null ? "" : value);
                 cell.setGravity(column.gravity);
                 cell.setTypeface(null, footer || column.emphasize ? Typeface.BOLD : Typeface.NORMAL);
-                cell.setTextColor(androidx.core.content.ContextCompat.getColor(
+                cell.setTextColor(ContextCompat.getColor(
                         cell.getContext(),
                         column.emphasize ? R.color.teal_700 : R.color.text_primary));
                 cell.setTextSize(TypedValue.COMPLEX_UNIT_SP, footer ? 12 : 13);
@@ -134,19 +140,32 @@ public class ReportTableAdapter extends RecyclerView.Adapter<ReportTableAdapter.
         }
 
         private void ensureCells(List<ReportColumn> columns) {
-            if (root.getTag() == columns && root.getChildCount() == columns.size()) {
+            int expected = columns.size();
+            if (root.getTag() == columns && root.getChildCount() == expected) {
                 return;
             }
             root.setTag(columns);
             root.removeAllViews();
-            for (ReportColumn column : columns) {
+            for (int i = 0; i < columns.size(); i++) {
+                ReportColumn column = columns.get(i);
                 TextView cell = new TextView(root.getContext());
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                         dp(root, column.widthDp), ViewGroup.LayoutParams.WRAP_CONTENT);
                 cell.setLayoutParams(params);
-                cell.setPadding(dp(root, 6), 0, dp(root, 6), 0);
-                cell.setMaxLines(2);
-                cell.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                cell.setPadding(dp(root, 8), dp(root, 2), column.money ? dp(root, 12) : dp(root, 8), dp(root, 2));
+                if (column.money) {
+                    cell.setMaxLines(1);
+                    cell.setSingleLine(true);
+                    cell.setEllipsize(null);
+                    cell.setIncludeFontPadding(false);
+                    cell.setHorizontallyScrolling(false);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                        cell.setFontFeatureSettings("tnum");
+                    }
+                } else {
+                    cell.setMaxLines(2);
+                    cell.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                }
                 root.addView(cell);
             }
         }

@@ -43,7 +43,10 @@ public class ApiClient {
         WeakReference<Activity> ref = activity == null ? null : new WeakReference<>(activity);
         StringRequest request = new StringRequest(com.android.volley.Request.Method.POST, url,
                 result -> deliverSuccess(ref, callback, result),
-                error -> deliverError(ref, callback, VolleyErrors.message(error))) {
+                error -> {
+                    VolleyErrors.signOutIfExpired(ref == null ? null : ref.get(), error);
+                    deliverError(ref, callback, VolleyErrors.message(error));
+                }) {
             @Override
             protected Map<String, String> getParams() {
                 return params;

@@ -144,10 +144,7 @@
 
                     <Spinner
                         android:id="@+id/ownertype"
-                        android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_input"
-                        android:padding="8dp" />
+                        style="@style/Widget.PManager.FilterSpinner" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.PManager.Input"

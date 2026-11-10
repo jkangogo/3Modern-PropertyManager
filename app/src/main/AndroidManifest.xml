@@ -42,6 +42,15 @@
                 android:resource="@xml/file_paths" />
         </provider>
         <activity
+            android:name="com.threemsystems.rentmanager.Holder.TenantBalances"
+            android:exported="false" />
+        <activity
+            android:name="com.threemsystems.rentmanager.Holder.CreditAdjustments"
+            android:exported="false" />
+        <activity
+            android:name="com.threemsystems.rentmanager.AddCreditNote"
+            android:exported="false" />
+        <activity
             android:name="com.threemsystems.rentmanager.Holder.MessageActivity"
             android:exported="false" />
         <activity
@@ -64,6 +73,9 @@
             android:exported="false" />
         <activity
             android:name="com.threemsystems.rentmanager.Holder.Payments"
+            android:exported="false" />
+        <activity
+            android:name="com.threemsystems.rentmanager.Holder.BankPayments"
             android:exported="false" />
         <activity
             android:name="com.threemsystems.rentmanager.Holder.Invoices"

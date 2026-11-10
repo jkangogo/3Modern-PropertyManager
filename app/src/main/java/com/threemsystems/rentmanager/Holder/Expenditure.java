@@ -26,6 +26,7 @@ import com.threemsystems.rentmanager.spinnerItems;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -193,14 +194,14 @@ public class Expenditure extends AppCompatActivity {
     }
 
     private void bindRows(JSONArray rows) {
-        float total = 0f;
+        BigDecimal total = BigDecimal.ZERO;
         expenditureList.clear();
         for (int i = 0; i < rows.length(); i++) {
             JSONObject json = rows.optJSONObject(i);
             if (json == null) {
                 continue;
             }
-            total += ReportSupport.moneyValue(json.optString("payment_amount"));
+            total = total.add(ReportSupport.moneyAmount(json.optString("payment_amount")));
             HashMap<String, String> item = new HashMap<>();
             item.put("#", String.valueOf(i + 1));
             item.put("date", json.optString("payment_date"));
@@ -223,7 +224,7 @@ public class Expenditure extends AppCompatActivity {
             footer.put("mm", "");
             footer.put("payee", "TOTAL");
             footer.put("mode", "");
-            footer.put("amount", ReportSupport.money(String.valueOf(total)));
+            footer.put("amount", ReportSupport.money(total));
             footer.put("desc", "");
             footer.put("property", "");
             footer.put("unit", "");

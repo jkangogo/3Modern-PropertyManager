@@ -31,7 +31,7 @@
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Payment date" />
                     <EditText android:id="@+id/dtePay" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Select date" />
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Amount">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPayAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPayAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Payment reference">
                         <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPayRefNo" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:textColor="@color/text_primary" />

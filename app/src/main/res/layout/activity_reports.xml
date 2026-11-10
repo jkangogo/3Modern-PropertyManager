@@ -173,6 +173,30 @@
                         app:icon="@drawable/ic_tile_statement"
                         app:layout_columnWeight="1"
                         app:layout_gravity="fill_horizontal" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBankPayments"
+                        style="@style/Widget.PManager.Tile"
+                        android:text="Bank payments"
+                        app:icon="@drawable/ic_tile_bank"
+                        app:layout_columnWeight="1"
+                        app:layout_gravity="fill_horizontal" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTenantBalances"
+                        style="@style/Widget.PManager.Tile"
+                        android:text="Tenant balances"
+                        app:icon="@drawable/ic_tile_tenant"
+                        app:layout_columnWeight="1"
+                        app:layout_gravity="fill_horizontal" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCreditAdjustments"
+                        style="@style/Widget.PManager.Tile"
+                        android:text="Credit adjustments"
+                        app:icon="@drawable/ic_tile_journal"
+                        app:layout_columnWeight="1"
+                        app:layout_gravity="fill_horizontal" />
                 </androidx.gridlayout.widget.GridLayout>
 
                 <TextView

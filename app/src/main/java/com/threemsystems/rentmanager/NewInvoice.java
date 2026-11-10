@@ -39,6 +39,7 @@ public class NewInvoice extends AppCompatActivity {
         progressBar = findViewById(R.id.paymentaddprogress);
 
         DateUi.bindPicker(this, invoiceMonth, iso -> Invoice_month = iso);
+        ReportSupport.bindMoney(unitRent, electBill, serviceFee);
         ReportSupport.bindChoices(invoiceType, "Temporary", "Permanent");
         ReportSupport.onItem(property, item -> {
             propertycode = item.getId();
@@ -52,8 +53,10 @@ public class NewInvoice extends AppCompatActivity {
         });
         ReportSupport.onItem(Tenant, item -> {
             tenantid = item.getId();
-            tenantname = item.getName();
+            tenantname = ReportSupport.filled(item.getId()) ? item.getName() : "";
         });
+        ReportSupport.loadUnits(this, "", propertyUnit, unitspinnerlist);
+        ReportSupport.loadTenantsForUnit(this, "", Tenant, tenantpinnerlist);
         ReportSupport.loadOwnerProperties(this, property, propertyspinnerlist);
 
         reset.setOnClickListener(v -> {
@@ -67,10 +70,10 @@ public class NewInvoice extends AppCompatActivity {
     }
 
     private void save() {
-        String rent = ReportSupport.text(unitRent);
-        String fee = ReportSupport.text(serviceFee);
+        String rent = ReportSupport.moneyInput(unitRent);
+        String fee = ReportSupport.moneyInput(serviceFee);
         String type = ReportSupport.selectedText(invoiceType);
-        String electric = ReportSupport.filled(ReportSupport.text(electBill)) ? ReportSupport.text(electBill) : "0";
+        String electric = ReportSupport.filled(ReportSupport.moneyInput(electBill)) ? ReportSupport.moneyInput(electBill) : "0.00";
         if (!ReportSupport.filled(Invoice_month, tenantid, tenantname, propertycode, unitcode, fee, rent, type)) {
             UiNotifier.snack(this, "All fields are required.");
             return;

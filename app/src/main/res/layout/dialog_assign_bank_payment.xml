@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/tvAssignSummary"
+            style="@style/Widget.PManager.FormCaption"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/tvAssignReason"
+            style="@style/Widget.PManager.SectionHint"
+            android:layout_marginTop="4dp"
+            android:text="" />
+
+        <TextView
+            style="@style/Widget.PManager.FilterLabel"
+            android:layout_marginTop="12dp"
+            android:text="Property" />
+
+        <Spinner
+            android:id="@+id/spnAssignProperty"
+            style="@style/Widget.PManager.FilterSpinner" />
+
+        <TextView
+            style="@style/Widget.PManager.FilterLabel"
+            android:layout_marginTop="8dp"
+            android:text="Unit" />
+
+        <Spinner
+            android:id="@+id/spnAssignUnit"
+            style="@style/Widget.PManager.FilterSpinner" />
+
+        <TextView
+            style="@style/Widget.PManager.FilterLabel"
+            android:layout_marginTop="8dp"
+            android:text="Tenant" />
+
+        <Spinner
+            android:id="@+id/spnAssignTenant"
+            style="@style/Widget.PManager.FilterSpinner" />
+
+        <CheckBox
+            android:id="@+id/chkRememberPayer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Remember this payer for this tenant" />
+    </LinearLayout>
+</ScrollView>

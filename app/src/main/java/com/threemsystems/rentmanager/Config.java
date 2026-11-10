@@ -2,8 +2,10 @@ package com.threemsystems.rentmanager;
 
 public class Config {
     private static final Config INSTANCE = new Config();
-    // HTTPS is available on this host but the certificate expired in 2023; keep HTTP until it is renewed.
-    private final String SERVER_URL = "http://3modernsystems.co.ke/threepmobileserver/";
+    // Public name for the API. HTTPS only; the server redirects plain HTTP.
+    private final String SERVER_URL = "https://3modernsystems.co.ke/threepmobileserver/";
+    // Equity/Jenga bank-payment module (shared with the web app).
+    private final String EQUITY_URL = "https://3modernsystems.co.ke/threepmanager/server/equity/";
 
     private Config() {}
 
@@ -13,5 +15,9 @@ public class Config {
 
     public String getSERVERURL() {
         return SERVER_URL;
+    }
+
+    public String getEQUITYURL() {
+        return EQUITY_URL;
     }
 }

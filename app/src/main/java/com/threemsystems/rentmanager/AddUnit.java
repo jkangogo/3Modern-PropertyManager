@@ -38,6 +38,7 @@ public class AddUnit extends AppCompatActivity {
         progressBar = findViewById(R.id.unitaddprogress);
         property_spinner = findViewById(R.id.spnUnitPropertyAdd);
 
+        ReportSupport.bindMoney(unitRent, serviceFee);
         ReportSupport.bindChoices(Electricity, "Shared", "Individual");
         ReportSupport.bindChoices(Water, "Shared", "Individual");
         ReportSupport.onItem(property_spinner, item -> propertycode = item.getId());
@@ -60,12 +61,12 @@ public class AddUnit extends AppCompatActivity {
         String code = ReportSupport.text(unitCode);
         String name = ReportSupport.text(unitName);
         String desc = ReportSupport.text(Description);
-        String rent = ReportSupport.text(unitRent);
+        String rent = ReportSupport.moneyInput(unitRent);
         String elect = ReportSupport.text(electMeter);
         String electShare = ReportSupport.selectedText(Electricity);
         String water = ReportSupport.text(waterMeter);
         String waterShare = ReportSupport.selectedText(Water);
-        String fee = ReportSupport.text(serviceFee);
+        String fee = ReportSupport.moneyInput(serviceFee);
         if (!ReportSupport.filled(code, name, desc, propertycode, rent, elect, electShare, water, waterShare, fee)) {
             UiNotifier.snack(this, "All fields are required.");
             return;

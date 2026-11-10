@@ -25,13 +25,13 @@
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Tenant" />
                     <Spinner android:id="@+id/spnTenant" style="@style/Widget.PManager.FilterSpinner" />
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Unit rent">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etUnitRent" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etUnitRent" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Electricity bill">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etElectBill" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etElectBill" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Service fee">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etServiceFee" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etServiceFee" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Invoice month" />
                     <EditText android:id="@+id/dteInvoicemonth" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Select month" />

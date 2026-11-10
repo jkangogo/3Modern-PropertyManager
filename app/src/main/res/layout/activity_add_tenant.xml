@@ -25,16 +25,16 @@
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Unit" />
                     <Spinner android:id="@+id/spnTenantPUAdd" style="@style/Widget.PManager.FilterSpinner" />
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Unit rent">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTenantUNAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTenantUNAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Water bill">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/ettenantWaterAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/ettenantWaterAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Electric bill">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/ettenantElecAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/ettenantElecAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Service fee">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTenantSAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTenantSAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="ID / Passport">
                         <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTenantIDAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:textColor="@color/text_primary" />
@@ -60,9 +60,9 @@
                         <com.google.android.material.button.MaterialButton android:id="@+id/btnTenantclose" style="@style/Widget.PManager.Button.Secondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:layout_weight="1" android:text="Close" />
                         <com.google.android.material.button.MaterialButton android:id="@+id/btnTenantreset" style="@style/Widget.PManager.Button.Secondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Reset" />
                     </LinearLayout>
-                </LinearLayout>
+                    </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
+                    </LinearLayout>
         </com.threemsystems.rentmanager.BoundedWidthLayout>
     </ScrollView>
-</LinearLayout>
+                    </LinearLayout>

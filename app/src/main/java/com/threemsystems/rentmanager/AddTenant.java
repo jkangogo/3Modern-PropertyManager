@@ -44,6 +44,7 @@ public class AddTenant extends AppCompatActivity {
         progressBar = findViewById(R.id.tenantaddprogress);
 
         DateUi.bindPicker(this, dateFrom, iso -> Date_from = iso);
+        ReportSupport.bindMoney(unitRent, WaterBill, electriBill, serviceFee);
         ReportSupport.bindChoices(tenantType, "Individual", "Cooperate");
         ReportSupport.bindChoices(Status, "Active", "Inactive");
         ReportSupport.onItem(property_spinner, item -> {
@@ -51,19 +52,20 @@ public class AddTenant extends AppCompatActivity {
             ReportSupport.loadUnits(AddTenant.this, propertycode, propertyunit_spinner, unitspinnerlist);
         });
         ReportSupport.onItem(propertyunit_spinner, item -> unitcode = item.getId());
+        ReportSupport.loadUnits(this, "", propertyunit_spinner, unitspinnerlist);
         ReportSupport.loadOwnerProperties(this, property_spinner, spinnerlist);
 
         Reset.setOnClickListener(v -> {
-            unitRent.setText("");
-            electriBill.setText("");
-            WaterBill.setText("");
-            serviceFee.setText("");
-            ID.setText("");
-            Name.setText("");
-            Pin.setText("");
-            Tell.setText("");
-            Address.setText("");
-            dateFrom.setText("");
+                unitRent.setText("");
+                electriBill.setText("");
+                WaterBill.setText("");
+                serviceFee.setText("");
+                ID.setText("");
+                Name.setText("");
+                Pin.setText("");
+                Tell.setText("");
+                Address.setText("");
+                dateFrom.setText("");
         });
         Close.setOnClickListener(v -> finish());
         Save.setOnClickListener(v -> save());
@@ -76,10 +78,10 @@ public class AddTenant extends AppCompatActivity {
         String address = ReportSupport.text(Address);
         String type = ReportSupport.selectedText(tenantType);
         String tel = ReportSupport.text(Tell);
-        String rent = ReportSupport.text(unitRent);
-        String water = ReportSupport.text(WaterBill);
-        String electric = ReportSupport.text(electriBill);
-        String fee = ReportSupport.text(serviceFee);
+        String rent = ReportSupport.moneyInput(unitRent);
+        String water = ReportSupport.moneyInput(WaterBill);
+        String electric = ReportSupport.moneyInput(electriBill);
+        String fee = ReportSupport.moneyInput(serviceFee);
         String active = ReportSupport.selectedText(Status);
         if (!ReportSupport.filled(identifier, name, pin, address, type, tel, propertycode, unitcode, rent, water, electric, Date_from, active)) {
             UiNotifier.snack(this, "All fields are required.");

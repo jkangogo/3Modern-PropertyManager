@@ -101,6 +101,9 @@ public class MainActivity extends AppCompatActivity {
                     bindStats(ReportSupport.namedPropertyCount(rows), ReportSupport.isJsonObject(response));
                 },
                 error -> {
+                    if (VolleyErrors.signOutIfExpired(this, error)) {
+                        return;
+                    }
                     statProperties.setText("—");
                     statStatus.setText("Offline");
                     dashboardHint.setText(VolleyErrors.message(error));

@@ -29,6 +29,7 @@ import com.threemsystems.rentmanager.spinnerItems;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -41,8 +42,8 @@ public class Statements extends AppCompatActivity {
     Spinner spnProperty, spnTenant, spnAction, spnType;
     View tenantFilter;
     TextView btnChoiceStatements, btnChoiceDebts, txtScope;
-    ArrayList<spinnerItems> propertyspinnerlist = new ArrayList<>();
-    ArrayList<spinnerItems> tenantpinnerlist = new ArrayList<>();
+	ArrayList<spinnerItems> propertyspinnerlist = new ArrayList<>();
+	ArrayList<spinnerItems> tenantpinnerlist = new ArrayList<>(); 
     ArrayList<HashMap<String, String>> statementList = new ArrayList<>();
     String startdate = "";
     String enddate = "";
@@ -61,10 +62,10 @@ public class Statements extends AppCompatActivity {
 
         EditText dateStart = findViewById(R.id.datestt);
         EditText dateEnd = findViewById(R.id.datend);
-        spnProperty = findViewById(R.id.spnprty);
-        spnTenant = findViewById(R.id.spntt);
-        spnType = findViewById(R.id.spntype);
-        spnAction = findViewById(R.id.spnacton);
+		 spnProperty = findViewById(R.id.spnprty);
+         spnTenant = findViewById(R.id.spntt);
+         spnType = findViewById(R.id.spntype);
+         spnAction = findViewById(R.id.spnacton);
         tenantFilter = findViewById(R.id.tenantFilter);
         btnChoiceStatements = findViewById(R.id.btnChoiceStatements);
         btnChoiceDebts = findViewById(R.id.btnChoiceDebts);
@@ -181,27 +182,25 @@ public class Statements extends AppCompatActivity {
     private void applyColumns() {
         if (isDebtSummary()) {
             table.setColumns(
-                    ReportColumn.of("tenant_tel", "Tel. No.", 130),
-                    ReportColumn.of("tenant_name", "Tenant", 160),
-                    ReportColumn.of("unit_name", "Unit", 110),
-                    ReportColumn.money("balance", "Balance", 110)
+                    ReportColumn.of("tenant_name", "Tenant", 168),
+                    ReportColumn.of("unit_name", "Unit", 80),
+                    ReportColumn.money("balance", "Balance")
             );
         } else if (isUnpaid()) {
             table.setColumns(
-                    ReportColumn.of("tenant_id", "Tenant ID", 120),
-                    ReportColumn.of("tenant_name", "Names", 160),
-                    ReportColumn.of("tenant_tel", "Tel No.", 120),
-                    ReportColumn.of("status", "Status", 100),
-                    ReportColumn.money("balance", "Balance", 110)
+                    ReportColumn.of("tenant_name", "Tenant", 160),
+                    ReportColumn.of("tenant_tel", "Tel", 120),
+                    ReportColumn.of("status", "Status", 90),
+                    ReportColumn.money("balance", "Balance")
             );
         } else {
             table.setColumns(
                     ReportColumn.of("date", "Date", 110),
                     ReportColumn.of("tenant", "Tenant", 150),
                     ReportColumn.of("desc", "Description", 180),
-                    ReportColumn.money("debit", "Debit/Invoices", 120),
-                    ReportColumn.money("credit", "Credit/Payments", 130),
-                    ReportColumn.money("balance", "Balance", 110)
+                    ReportColumn.money("debit", "Debit"),
+                    ReportColumn.money("credit", "Credit"),
+                    ReportColumn.money("balance", "Balance")
             );
         }
     }
@@ -338,8 +337,8 @@ public class Statements extends AppCompatActivity {
 
     private void bindStatements(JSONArray rows) {
         statementList.clear();
-        float debitTotal = 0f;
-        float creditTotal = 0f;
+        BigDecimal debitTotal = BigDecimal.ZERO;
+        BigDecimal creditTotal = BigDecimal.ZERO;
         String lastBalance = "";
         boolean unpaid = isUnpaid();
         String wantedTenant = tenantId();
@@ -362,17 +361,17 @@ public class Statements extends AppCompatActivity {
                 item.put("status", json.optString("active"));
                 lastBalance = ReportSupport.money(json.optString("balance"));
                 item.put("balance", lastBalance);
-                debitTotal += ReportSupport.moneyValue(json.optString("balance"));
+                debitTotal = debitTotal.add(ReportSupport.moneyAmount(json.optString("balance")));
             } else {
                 String desc = json.optString("description");
                 String amount = json.optString("amount");
                 boolean debit = ReportSupport.isDebitDescription(desc);
                 boolean credit = ReportSupport.isCreditDescription(desc);
                 if (debit) {
-                    debitTotal += ReportSupport.moneyValue(amount);
+                    debitTotal = debitTotal.add(ReportSupport.moneyAmount(amount));
                 }
                 if (credit) {
-                    creditTotal += ReportSupport.moneyValue(amount);
+                    creditTotal = creditTotal.add(ReportSupport.moneyAmount(amount));
                 }
                 lastBalance = ReportSupport.money(json.optString("balance"));
                 item.put("date", json.optString("action_date"));
@@ -391,13 +390,13 @@ public class Statements extends AppCompatActivity {
                 footer.put("tenant_name", "TOTAL");
                 footer.put("tenant_tel", "");
                 footer.put("status", "");
-                footer.put("balance", ReportSupport.money(String.valueOf(debitTotal)));
+                footer.put("balance", ReportSupport.money(debitTotal));
             } else {
                 footer.put("date", "");
                 footer.put("tenant", "TOTAL");
                 footer.put("desc", "");
-                footer.put("debit", ReportSupport.money(String.valueOf(debitTotal)));
-                footer.put("credit", ReportSupport.money(String.valueOf(creditTotal)));
+                footer.put("debit", ReportSupport.money(debitTotal));
+                footer.put("credit", ReportSupport.money(creditTotal));
                 footer.put("balance", lastBalance);
             }
             ReportSupport.markFooter(footer);
@@ -416,7 +415,7 @@ public class Statements extends AppCompatActivity {
 
     private void bindDebts(JSONArray rows) {
         statementList.clear();
-        float total = 0f;
+        BigDecimal total = BigDecimal.ZERO;
         for (int i = 0; i < rows.length(); i++) {
             JSONObject json = rows.optJSONObject(i);
             if (json == null) {
@@ -427,7 +426,7 @@ public class Statements extends AppCompatActivity {
             item.put("tenant_name", json.optString("tenant_name"));
             item.put("unit_name", ReportSupport.opt(json, "unit_name"));
             item.put("balance", ReportSupport.money(json.optString("balance")));
-            total += ReportSupport.moneyValue(json.optString("balance"));
+            total = total.add(ReportSupport.moneyAmount(json.optString("balance")));
             statementList.add(item);
         }
         if (!statementList.isEmpty()) {
@@ -435,7 +434,7 @@ public class Statements extends AppCompatActivity {
             footer.put("tenant_tel", "");
             footer.put("tenant_name", "TOTAL");
             footer.put("unit_name", "");
-            footer.put("balance", ReportSupport.money(String.valueOf(total)));
+            footer.put("balance", ReportSupport.money(total));
             ReportSupport.markFooter(footer);
             statementList.add(footer);
         }

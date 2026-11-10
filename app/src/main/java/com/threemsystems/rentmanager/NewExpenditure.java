@@ -37,6 +37,7 @@ public class NewExpenditure extends AppCompatActivity {
         progressBar = findViewById(R.id.paymentaddprogress);
 
         DateUi.bindPicker(this, payDate, iso -> Pay_date = iso);
+        ReportSupport.bindMoney(amount);
         ReportSupport.bindChoices(paymentMode, "M-Pesa", "Cash", "Bank Transfer");
         ReportSupport.onItem(property, item -> propertycode = item.getId());
         ReportSupport.loadOwnerProperties(this, property, propertyspinnerlist);
@@ -55,7 +56,7 @@ public class NewExpenditure extends AppCompatActivity {
 
     private void save() {
         String payeeName = ReportSupport.text(payee);
-        String payAmount = ReportSupport.text(amount);
+        String payAmount = ReportSupport.moneyInput(amount);
         String mode = ReportSupport.selectedText(paymentMode);
         if (!ReportSupport.filled(Pay_date, propertycode, payeeName, payAmount, mode)) {
             UiNotifier.snack(this, "All fields are required.");

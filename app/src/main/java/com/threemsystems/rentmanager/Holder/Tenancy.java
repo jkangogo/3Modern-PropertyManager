@@ -31,6 +31,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Tenancy extends AppCompatActivity {
+    private static final String ACTION_END = "End tenancy";
+    private static final String ACTION_ACTIVATE = "Re-activate tenancy";
     Spinner spnProperty, spnUnit, spnTenant, spnAction;
     ArrayList<spinnerItems> spinnerlist = new ArrayList<>();
     ArrayList<spinnerItems> unitspinnerlist = new ArrayList<>();
@@ -60,7 +62,7 @@ public class Tenancy extends AppCompatActivity {
         table = ReportTableHost.attach(this).setEmpty("No tenants match these filters.");
         table.setColumns(
                 ReportColumn.center("#", "#", 48),
-                ReportColumn.of("id_no", "ID No.", 110),
+                ReportColumn.of("id_no", "Phone No.", 120),
                 ReportColumn.of("names", "Names", 150),
                 ReportColumn.of("tel", "Tel.", 110),
                 ReportColumn.of("property", "Property", 140),
@@ -117,7 +119,7 @@ public class Tenancy extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
-        ReportSupport.bindPdfActions(spnAction, new AdapterView.OnItemSelectedListener() {
+        ReportSupport.bindRecordActions(spnAction, new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 handleAction(ReportSupport.selectedAction(parent));
@@ -126,7 +128,7 @@ public class Tenancy extends AppCompatActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
             }
-        });
+        }, ACTION_END, ACTION_ACTIVATE);
 
         loadNamed(conf.getSERVERURL() + "list_properties.php", ownerId, "owner_id", "properties");
     }
@@ -210,12 +212,45 @@ public class Tenancy extends AppCompatActivity {
             item.put("rent", ReportSupport.money(json.optString("rent_payable")));
             item.put("deposit", ReportSupport.money(json.optString("rent_deposit_amount")));
             item.put("status", ReportSupport.displayOrDash(json.optString("active")));
+            item.put("tenant_id", json.optString("tenant_id"));
             tenantList.add(item);
         }
         table.setRows(tenantList);
     }
 
+    private void changeTenancy(boolean end) {
+        HashMap<String, String> row = table.selectedRow();
+        if (row == null || !ReportSupport.filled(row.get("tenant_id"))) {
+            UiNotifier.snack(this, "Tap the tenant first.");
+            return;
+        }
+        boolean active = "Active".equalsIgnoreCase(row.get("status"));
+        if (end && !active) {
+            UiNotifier.snack(this, "This tenancy has already ended.");
+            return;
+        }
+        if (!end && active) {
+            UiNotifier.snack(this, "This tenancy is already active.");
+            return;
+        }
+        String who = row.get("names") + " (" + row.get("unit") + ")";
+        ReportSupport.confirmAndPost(this, end ? "End tenancy" : "Re-activate tenancy",
+                end ? "End the tenancy of " + who + " today? The unit becomes vacant."
+                        : "Re-activate the tenancy of " + who + " from today? The unit becomes occupied.",
+                end ? "End tenancy" : "Re-activate", "save_tenancystatus.php",
+                new String[]{"tenant_id", "action"}, new String[]{row.get("tenant_id"), end ? "end" : "activate"},
+                end ? "Could not end the tenancy." : "Could not re-activate the tenancy.", this::loadTenantsList);
+    }
+
     private void handleAction(String action) {
+        if (ACTION_END.equals(action)) {
+            changeTenancy(true);
+            return;
+        }
+        if (ACTION_ACTIVATE.equals(action)) {
+            changeTenancy(false);
+            return;
+        }
         if (!ReportSupport.filled(pcode) && !ReportSupport.filled(unitcode) && !ReportSupport.filled(tenantId())) {
             UiNotifier.snack(this, "Select a property, unit, or tenant first.");
             return;
