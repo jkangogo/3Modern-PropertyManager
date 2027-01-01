@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- New transfer (money out), Equity or KCB: mirrors the web app's transfer forms. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
@@ -13,9 +14,59 @@
         android:paddingBottom="4dp">
 
         <TextView
+            style="@style/Widget.PManager.FilterLabel"
+            android:text="Bank" />
+
+        <Spinner
+            android:id="@+id/spnTransferBank"
+            style="@style/Widget.PManager.FilterSpinner" />
+
+        <TextView
             android:id="@+id/tvTransferHint"
             style="@style/Widget.PManager.SectionHint"
-            android:text="Money leaves the Equity account. It stays pending until the bank confirms it. For a mobile wallet, use M-Pesa and a real Safaricom number. Equitel sandbox numbers are for paying a link, not for sending money out." />
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/tvTransferNotice"
+            style="@style/Widget.PManager.SectionHint"
+            android:layout_marginTop="4dp"
+            android:textColor="@android:color/holo_red_dark"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/rowTransferPurpose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Widget.PManager.FilterLabel"
+                android:layout_marginTop="12dp"
+                android:text="Purpose" />
+
+            <Spinner
+                android:id="@+id/spnTransferPurpose"
+                style="@style/Widget.PManager.FilterSpinner" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Widget.PManager.FilterLabel"
+            android:layout_marginTop="12dp"
+            android:text="For a tenant (optional)" />
+
+        <Spinner
+            android:id="@+id/spnTransferTenant"
+            style="@style/Widget.PManager.FilterSpinner" />
+
+        <TextView
+            android:id="@+id/tvTransferSavedLabel"
+            style="@style/Widget.PManager.FilterLabel"
+            android:layout_marginTop="8dp"
+            android:text="Saved phone numbers" />
+
+        <Spinner
+            android:id="@+id/spnTransferSaved"
+            style="@style/Widget.PManager.FilterSpinner" />
 
         <TextView
             style="@style/Widget.PManager.FilterLabel"
@@ -30,7 +81,7 @@
             style="@style/Widget.PManager.Input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Amount (KES)">
+            android:hint="Amount (KSh)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTransferAmount"
@@ -70,22 +121,6 @@
                 android:textColor="@color/text_primary" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <LinearLayout
-            android:id="@+id/rowTransferWallet"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView
-                style="@style/Widget.PManager.FilterLabel"
-                android:layout_marginTop="8dp"
-                android:text="Wallet" />
-
-            <Spinner
-                android:id="@+id/spnTransferWallet"
-                style="@style/Widget.PManager.FilterSpinner" />
-        </LinearLayout>
-
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilTransferAccount"
             style="@style/Widget.PManager.Input"
@@ -97,16 +132,33 @@
                 android:id="@+id/etTransferAccount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="number"
+                android:inputType="textNoSuggestions|textCapCharacters"
+                android:maxLength="20"
                 android:textColor="@color/text_primary" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:id="@+id/rowTransferBankPick"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Widget.PManager.FilterLabel"
+                android:layout_marginTop="8dp"
+                android:text="Recipient bank" />
+
+            <Spinner
+                android:id="@+id/spnTransferBankPick"
+                style="@style/Widget.PManager.FilterSpinner" />
+        </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilTransferBank"
             style="@style/Widget.PManager.Input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Bank code (Equity = 68)">
+            android:hint="Bank code (e.g. 72)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTransferBank"

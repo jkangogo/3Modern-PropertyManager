@@ -34,7 +34,7 @@
                         <com.google.android.material.textfield.TextInputEditText android:id="@+id/etServiceFee" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Invoice month" />
-                    <EditText android:id="@+id/dteInvoicemonth" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Select month" />
+                    <EditText android:id="@+id/dteInvoicemonth" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Choose a month" />
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Invoice type" />
                     <Spinner android:id="@+id/spnInvoiceType" style="@style/Widget.PManager.FilterSpinner" />
                     <com.google.android.material.button.MaterialButton android:id="@+id/btnPaymentsubmit" style="@style/Widget.PManager.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Save" />

@@ -80,7 +80,7 @@
                 android:id="@+id/tvBankHint"
                 style="@style/Widget.PManager.SectionHint"
                 android:layout_marginTop="8dp"
-                android:text="Payments received through Equity are posted to tenants automatically. Anything that could not be matched waits here; tap a row to assign it." />
+                android:text="Payments received through the bank (Equity or KCB) are posted to tenants automatically. Anything that could not be matched waits here; tap a row to assign it." />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

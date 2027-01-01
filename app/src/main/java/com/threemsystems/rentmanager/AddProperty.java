@@ -56,12 +56,12 @@ public class AddProperty extends AppCompatActivity {
         String address = ReportSupport.text(Address);
         String tel = ReportSupport.text(Tell);
         if (!ReportSupport.filled(code, owner, name, desc, type, address, tel)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         ReportSupport.submit(this, progressBar, Save, "save_new_property.php",
                 new String[]{"property_code", "owner_identifier", "property_name", "property_desc", "property_type", "property_tel", "property_address", "property_id"},
                 new String[]{code, owner, name, desc, type, tel, address, ""},
-                "Property saved.", "Could not save the property.");
+                "Property saved.", "Couldn't save the property. Try again.");
     }
 }

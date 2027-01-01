@@ -95,7 +95,7 @@
                         style="@style/Widget.PManager.Input"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Telephone no">
+                        android:hint="Phone number">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etTel"
@@ -190,7 +190,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:text="Submit" />
+                        android:text="Create account" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -234,7 +234,7 @@
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
                 android:gravity="center"
-                android:text="Already have an account? Login"
+                android:text="Already have an account? Sign in"
                 android:textColor="@color/teal_700"
                 android:textSize="14sp"
                 android:fontFamily="sans-serif-medium" />

@@ -74,7 +74,7 @@ public class AddUnitService extends AppCompatActivity {
         String status = ReportSupport.selectedText(Status);
         String cost = ReportSupport.moneyInput(etServiceCost);
         if (!ReportSupport.filled(status, propertycode, unitcode, type, cost, billedDate)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         ReportSupport.submit(this, progressBar, Save, "save_new_unitservice.php",
@@ -82,6 +82,6 @@ public class AddUnitService extends AppCompatActivity {
                         "service_date", "rate", "service_cost", "status", "servicetype"},
                 new String[]{propertycode, unitcode, ReportSupport.moneyInput(previousreadEdit), ReportSupport.moneyInput(currentRead),
                         ReportSupport.moneyInput(etConsumption), billedDate, ReportSupport.moneyInput(etRate), cost, status, type},
-                "Unit service saved.", "Could not save the unit service.");
+                "Unit service saved.", "Couldn't save the unit service. Try again.");
     }
 }

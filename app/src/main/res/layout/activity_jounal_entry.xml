@@ -28,7 +28,7 @@
                         <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Journal date" />
-                    <EditText android:id="@+id/dteJournalDate" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Select date" />
+                    <EditText android:id="@+id/dteJournalDate" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Choose a date" />
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Reason" />
                     <Spinner android:id="@+id/spnReason" style="@style/Widget.PManager.FilterSpinner" />
                     <com.google.android.material.button.MaterialButton android:id="@+id/btnPaymentsubmit" style="@style/Widget.PManager.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Save" />

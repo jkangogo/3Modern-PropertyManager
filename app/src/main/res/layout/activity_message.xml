@@ -83,7 +83,7 @@
                         style="@style/Widget.PManager.FilterLabel"
                         android:layout_marginStart="0dp"
                         android:layout_marginTop="8dp"
-                        android:text="Tenant(s)" />
+                        android:text="Tenant" />
 
                     <Spinner
                         android:id="@+id/spnRecipient"
@@ -92,6 +92,7 @@
                     <TextView
                         style="@style/Widget.PManager.FilterLabel"
                         android:layout_marginStart="0dp"
+                        android:id="@+id/tvSmsMonthLabel"
                         android:layout_marginTop="8dp"
                         android:text="Month" />
 
@@ -99,7 +100,7 @@
                         android:id="@+id/etsmsmonth"
                         style="@style/Widget.PManager.FilterField"
                         android:drawableEnd="@drawable/ic_calendar"
-                        android:hint="Invoice or payment month" />
+                        android:hint="Pick any date in the month" />
 
                     <EditText
                         android:id="@+id/etRecipient"
@@ -112,7 +113,7 @@
                         style="@style/Widget.PManager.FilterLabel"
                         android:layout_marginStart="0dp"
                         android:layout_marginTop="8dp"
-                        android:text="SMS type" />
+                        android:text="Message type" />
 
                     <Spinner
                         android:id="@+id/spMSGtype"
@@ -141,17 +142,23 @@
                         android:layout_marginTop="0dp"
                         android:text="Message" />
 
+                    <TextView
+                        android:id="@+id/tvMessageHint"
+                        style="@style/Widget.PManager.SectionHint"
+                        android:layout_marginTop="4dp" />
+
                     <EditText
                         android:id="@+id/etMessage"
                         android:layout_width="match_parent"
-                        android:layout_height="180dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="180dp"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_input"
                         android:gravity="top|start"
-                        android:hint="Write the SMS that tenants will receive"
+                        android:padding="12dp"
+                        android:hint="Type the message tenants will receive"
                         android:inputType="textMultiLine"
-                        android:lines="8"
-                        android:maxLines="10"
+                        android:maxLines="14"
                         android:minLines="6"
                         android:scrollbars="vertical"
                         android:textColor="@color/text_primary" />

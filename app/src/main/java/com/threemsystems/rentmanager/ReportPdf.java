@@ -98,7 +98,7 @@ public final class ReportPdf {
                     callback.onReady(saved);
                 });
             } catch (Exception e) {
-                String message = e.getMessage() == null ? "Could not download the PDF." : e.getMessage();
+                String message = e.getMessage() == null ? "Couldn't download the PDF. Try again." : e.getMessage();
                 MAIN.post(() -> {
                     Activity host = ref.get();
                     if (host == null || host.isFinishing()) {

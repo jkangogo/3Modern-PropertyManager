@@ -266,7 +266,7 @@ public class Payments extends AppCompatActivity {
                         + " on " + row.get("date") + "? The amount is added back to the tenant's balance. This cannot be undone.",
                 "Invalidate", "save_invalidatepayment.php",
                 new String[]{"payment_id"}, new String[]{row.get("payment_id")},
-                "Could not invalidate the payment.", this::loadPayments);
+                "Couldn't invalidate the payment. Try again.", this::loadPayments);
     }
 
     private void handleAction(String action) {
@@ -275,7 +275,7 @@ public class Payments extends AppCompatActivity {
             return;
         }
         if (paymentList.isEmpty()) {
-            UiNotifier.snack(this, "There are no records to print.");
+            UiNotifier.snack(this, "There's nothing to print for these filters.");
             return;
         }
         HashMap<String, String> selectedRow = table.selectedRow();
@@ -283,7 +283,7 @@ public class Payments extends AppCompatActivity {
         String filename;
         if (selectedRow != null && ReportSupport.filled(selectedRow.get("payment_id"))) {
             if ("Invalid".equalsIgnoreCase(selectedRow.get("validity"))) {
-                UiNotifier.snack(this, "The selected record is invalid.");
+                UiNotifier.snack(this, "This payment has been invalidated, so it has no receipt.");
                 return;
             }
             Map<String, String> params = new HashMap<>();

@@ -89,13 +89,13 @@
                         android:id="@+id/dteCreditDate"
                         style="@style/Widget.PManager.FilterField"
                         android:drawableEnd="@drawable/ic_calendar"
-                        android:hint="Select date" />
+                        android:hint="Choose a date" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.PManager.Input"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Credit amount (KES)">
+                        android:hint="Credit amount (KSh)">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etCreditAmount"
                             android:layout_width="match_parent"

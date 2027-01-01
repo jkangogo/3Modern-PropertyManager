@@ -118,7 +118,7 @@
                         style="@style/Widget.PManager.Input"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Telephone">
+                        android:hint="Phone number">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etPropertyTelAdd"
                             android:layout_width="match_parent"

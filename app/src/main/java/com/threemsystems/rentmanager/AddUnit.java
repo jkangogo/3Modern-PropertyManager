@@ -68,13 +68,13 @@ public class AddUnit extends AppCompatActivity {
         String waterShare = ReportSupport.selectedText(Water);
         String fee = ReportSupport.moneyInput(serviceFee);
         if (!ReportSupport.filled(code, name, desc, propertycode, rent, elect, electShare, water, waterShare, fee)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         ReportSupport.submit(this, progressBar, Save, "save_new_propertyunit.php",
                 new String[]{"unit_code", "unit_name", "unit_desc", "property_code", "unit_rent_amount",
                         "electricity_meter", "electricity_metershare", "water_meter", "water_metershare", "service_fee"},
                 new String[]{code, name, desc, propertycode, rent, elect, electShare, water, waterShare, fee},
-                "Unit saved.", "Could not save the unit.");
+                "Unit saved.", "Couldn't save the unit. Try again.");
     }
 }

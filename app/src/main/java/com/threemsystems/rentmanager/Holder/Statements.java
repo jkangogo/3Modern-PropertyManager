@@ -70,7 +70,7 @@ public class Statements extends AppCompatActivity {
         btnChoiceStatements = findViewById(R.id.btnChoiceStatements);
         btnChoiceDebts = findViewById(R.id.btnChoiceDebts);
         txtScope = findViewById(R.id.txtScope);
-        table = ReportTableHost.attach(this).setEmpty("Select a tenant to load a statement.");
+        table = ReportTableHost.attach(this).setEmpty("Choose a tenant to see their statement.");
         findViewById(R.id.btnJournal).setOnClickListener(v ->
                 startActivity(new Intent(Statements.this, JounalEntry.class)));
         ownerId = SessionManager.get(this).getOwnerId();
@@ -213,7 +213,7 @@ public class Statements extends AppCompatActivity {
             String property = ReportSupport.spinnerName(spnProperty);
             txtScope.setText(ReportSupport.filled(propertycode)
                     ? "Debt summary for " + property + " · " + selectValue()
-                    : "Select a property, then Active, Inactive, or All Debts.");
+                    : "Choose a property, then Active, Inactive or All debts.");
             return;
         }
         if (isUnpaid()) {
@@ -225,7 +225,7 @@ public class Statements extends AppCompatActivity {
         if (ReportSupport.filled(tenantId())) {
             txtScope.setText("Statement for " + ReportSupport.spinnerName(spnTenant) + " · " + selectValue());
         } else {
-            txtScope.setText("Select a tenant to load a statement. Unpaid with All tenants shows every outstanding balance.");
+            txtScope.setText("Choose a tenant to see their statement. Unpaid with All tenants shows every outstanding balance.");
         }
     }
 
@@ -252,7 +252,7 @@ public class Statements extends AppCompatActivity {
         if (isDebtSummary()) {
             if (!ReportSupport.filled(propertycode)) {
                 statementList.clear();
-                table.setEmpty("Select a property first.");
+                table.setEmpty("Choose a property first.");
                 table.setRows(statementList);
                 return;
             }
@@ -261,7 +261,7 @@ public class Statements extends AppCompatActivity {
         }
         if (!isUnpaid() && !ReportSupport.filled(tenantId())) {
             statementList.clear();
-            table.setEmpty("Select a tenant first. Choose All tenants only for Unpaid.");
+            table.setEmpty("Choose a tenant first. \"All tenants\" works only with Unpaid.");
             table.setRows(statementList);
             return;
         }
@@ -457,7 +457,7 @@ public class Statements extends AppCompatActivity {
             filename = ReportSupport.pdfName("unpaid", startdate, enddate);
         } else if (isDebtSummary() || isUnpaid()) {
             if (isDebtSummary() && !ReportSupport.filled(propertycode)) {
-                UiNotifier.snack(this, "Select a property first.");
+                UiNotifier.snack(this, "Choose a property first.");
                 return;
             }
             params.put("ownerid", ownerId);
@@ -469,7 +469,7 @@ public class Statements extends AppCompatActivity {
             filename = ReportSupport.pdfName(isDebtSummary() ? "debt_summary" : "unpaid_all", startdate, enddate);
         } else if (isStatementsChoice()) {
             if (!ReportSupport.filled(tenantId())) {
-                UiNotifier.snack(this, "Select a tenant first.");
+                UiNotifier.snack(this, "Choose a tenant first.");
                 return;
             }
             params.put("tenantid", tenantId());

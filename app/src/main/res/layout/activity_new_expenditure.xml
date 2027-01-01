@@ -29,7 +29,7 @@
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Payment mode" />
                     <Spinner android:id="@+id/spnPaymode" style="@style/Widget.PManager.FilterSpinner" />
                     <TextView style="@style/Widget.PManager.FormCaption" android:text="Payment date" />
-                    <EditText android:id="@+id/dtePay" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Select date" />
+                    <EditText android:id="@+id/dtePay" style="@style/Widget.PManager.FilterField" android:drawableEnd="@drawable/ic_calendar" android:hint="Choose a date" />
                     <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PManager.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Amount">
                         <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPayAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:digits="0123456789." android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>

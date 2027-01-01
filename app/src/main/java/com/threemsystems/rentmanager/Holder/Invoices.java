@@ -198,7 +198,7 @@ public class Invoices extends AppCompatActivity {
                         + "? The amount is taken off the tenant's balance. This cannot be undone.",
                 "Remove", "save_removeinvoice.php",
                 new String[]{"invoice_id"}, new String[]{row.get("invoice_id")},
-                "Could not remove the invoice.", this::loadInvoices);
+                "Couldn't remove the invoice. Try again.", this::loadInvoices);
     }
 
     private void handleAction(String action) {
@@ -207,11 +207,11 @@ public class Invoices extends AppCompatActivity {
             return;
         }
         if (tenantInvoiceList.isEmpty()) {
-            UiNotifier.snack(this, "Please load at least one invoice.");
+            UiNotifier.snack(this, "Load at least one invoice first.");
             return;
         }
         if (!ReportSupport.filled(tenantId())) {
-            UiNotifier.snack(this, "Select a tenant first.");
+            UiNotifier.snack(this, "Choose a tenant first.");
             return;
         }
         Map<String, String> params = new HashMap<>();

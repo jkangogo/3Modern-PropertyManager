@@ -84,7 +84,7 @@ public class AddTenant extends AppCompatActivity {
         String fee = ReportSupport.moneyInput(serviceFee);
         String active = ReportSupport.selectedText(Status);
         if (!ReportSupport.filled(identifier, name, pin, address, type, tel, propertycode, unitcode, rent, water, electric, Date_from, active)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         ReportSupport.submit(this, progressBar, Save, "save_new_tenants.php",
@@ -92,6 +92,6 @@ public class AddTenant extends AppCompatActivity {
                         "tenant_tel", "property_code", "unit_code", "rent_payable", "waterbill", "electricbill",
                         "servicefee", "date_from", "active"},
                 new String[]{identifier, name, pin, address, type, tel, propertycode, unitcode, rent, water, electric, fee, Date_from, active},
-                "Tenant saved.", "Could not save the tenant.");
+                "Tenant saved.", "Couldn't save the tenant. Try again.");
     }
 }

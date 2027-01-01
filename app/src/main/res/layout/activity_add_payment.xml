@@ -91,7 +91,7 @@
                         android:id="@+id/dtePaymentDateAdd"
                         style="@style/Widget.PManager.FilterField"
                         android:drawableEnd="@drawable/ic_calendar"
-                        android:hint="Select date" />
+                        android:hint="Choose a date" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.PManager.Input"

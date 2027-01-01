@@ -239,7 +239,7 @@ public class Tenancy extends AppCompatActivity {
                         : "Re-activate the tenancy of " + who + " from today? The unit becomes occupied.",
                 end ? "End tenancy" : "Re-activate", "save_tenancystatus.php",
                 new String[]{"tenant_id", "action"}, new String[]{row.get("tenant_id"), end ? "end" : "activate"},
-                end ? "Could not end the tenancy." : "Could not re-activate the tenancy.", this::loadTenantsList);
+                end ? "Couldn't end the tenancy. Try again." : "Couldn't re-activate the tenancy. Try again.", this::loadTenantsList);
     }
 
     private void handleAction(String action) {
@@ -252,7 +252,7 @@ public class Tenancy extends AppCompatActivity {
             return;
         }
         if (!ReportSupport.filled(pcode) && !ReportSupport.filled(unitcode) && !ReportSupport.filled(tenantId())) {
-            UiNotifier.snack(this, "Select a property, unit, or tenant first.");
+            UiNotifier.snack(this, "Choose a property, unit or tenant first.");
             return;
         }
         String reportype = "bypropertycode";

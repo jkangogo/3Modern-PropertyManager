@@ -43,6 +43,7 @@ public class Expenditure extends AppCompatActivity {
     String unitcode = "";
     Config conf = Config.getInstance();
     ReportTableHost table;
+    private int loadSeq = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,27 +58,27 @@ public class Expenditure extends AppCompatActivity {
         spnTenant = findViewById(R.id.spntnt);
         spnAction = findViewById(R.id.spnact);
         ownerId = SessionManager.get(this).getOwnerId();
-        table = ReportTableHost.attach(this).setEmpty("No expenditure in this range.");
+        table = ReportTableHost.attach(this).setEmpty("Loading expenses…");
         table.setColumns(
                 ReportColumn.center("#", "#", 48),
                 ReportColumn.of("date", "Date", 100),
-                ReportColumn.of("ref", "Ref.No", 100),
+                ReportColumn.of("ref", "Ref. no", 110),
                 ReportColumn.of("mm", "MM Code", 110),
                 ReportColumn.of("payee", "Payee", 140),
-                ReportColumn.of("mode", "Pay Mode", 100),
+                ReportColumn.of("mode", "Pay mode", 100),
+                ReportColumn.of("type", "Type", 110),
                 ReportColumn.money("amount", "Amount", 100),
-                ReportColumn.of("desc", "Desc", 160),
+                ReportColumn.of("desc", "Description", 170),
                 ReportColumn.of("property", "Property", 130),
                 ReportColumn.of("unit", "Unit", 90),
                 ReportColumn.of("tenant", "Tenant", 140)
         );
 
         Calendar cal = Calendar.getInstance();
-        cal.add(Calendar.DATE, -1);
         enddate = DateUi.format(cal);
         dateTo.setText(enddate);
         Calendar c = Calendar.getInstance();
-        c.add(Calendar.MONTH, -1);
+        c.add(Calendar.MONTH, -3);
         startdate = DateUi.format(c);
         dateFrom.setText(startdate);
 
@@ -172,12 +173,32 @@ public class Expenditure extends AppCompatActivity {
         if (!ReportSupport.filled(startdate, enddate)) {
             return;
         }
+        if (startdate.compareTo(enddate) > 0) {
+            expenditureList.clear();
+            table.setEmpty("The start date is after the end date. Change one of the dates.");
+            table.setRows(expenditureList);
+            return;
+        }
+        final int seq = ++loadSeq;
+        expenditureList.clear();
+        table.setEmpty("Loading expenses…");
+        table.setRows(expenditureList);
         StringRequest request = new FormRequest(conf.getSERVERURL() + "select_Expenditures.php",
                 response -> {
+                    if (seq != loadSeq) {
+                        return; // a newer filter change has already been sent
+                    }
                     ReportSupport.warnIfNotJson(Expenditure.this, response);
                     bindRows(ReportSupport.resultArray(response));
                 },
-                error -> VolleyErrors.show(Expenditure.this, error)) {
+                error -> {
+                    if (seq != loadSeq) {
+                        return;
+                    }
+                    table.setEmpty("Couldn't load expenses. Check your connection and try again.");
+                    table.setRows(expenditureList);
+                    VolleyErrors.show(Expenditure.this, error);
+                }) {
             @Override
             protected Map<String, String> getParams() throws AuthFailureError {
                 Map<String, String> map = new HashMap<>();
@@ -209,6 +230,7 @@ public class Expenditure extends AppCompatActivity {
             item.put("mm", ReportSupport.displayOrDash(json.optString("mobilemoneycode")));
             item.put("payee", json.optString("payeeExp"));
             item.put("mode", ReportSupport.displayOrDash(json.optString("pay_mode")));
+            item.put("type", ReportSupport.displayOrDash(json.optString("expenses_type")));
             item.put("amount", ReportSupport.money(json.optString("payment_amount")));
             item.put("desc", ReportSupport.displayOrDash(json.optString("expense_desc")));
             item.put("property", ReportSupport.displayOrDash(json.optString("property_name")));
@@ -224,6 +246,7 @@ public class Expenditure extends AppCompatActivity {
             footer.put("mm", "");
             footer.put("payee", "TOTAL");
             footer.put("mode", "");
+            footer.put("type", "");
             footer.put("amount", ReportSupport.money(total));
             footer.put("desc", "");
             footer.put("property", "");
@@ -232,12 +255,14 @@ public class Expenditure extends AppCompatActivity {
             ReportSupport.markFooter(footer);
             expenditureList.add(footer);
         }
+        table.setEmpty("No expenses between " + startdate + " and " + enddate
+                + " for these filters. Pick an earlier start date to see older records.");
         table.setRows(expenditureList);
     }
 
     private void handleAction(String action) {
         if (expenditureList.isEmpty()) {
-            UiNotifier.snack(this, "There are no records to print.");
+            UiNotifier.snack(this, "There are no expenses to print for these filters.");
             return;
         }
         Map<String, String> params = new HashMap<>();

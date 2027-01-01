@@ -73,7 +73,7 @@ public class AddPayment extends AppCompatActivity {
         String amount = ReportSupport.moneyInput(Amount);
         String mode = ReportSupport.selectedText(PaymentMode);
         if (!ReportSupport.filled(Payment_date, tenantid, tenantname, propertycode, unitcode, amount, mode)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         ReportSupport.submit(this, progressBar, Save, "save_tenantpayment.php",
@@ -81,6 +81,6 @@ public class AddPayment extends AppCompatActivity {
                         "payment_amount", "pay_mode", "transaction_id", "payment_id", "mpesa_code", "bank_ref", "owner_id"},
                 new String[]{Payment_date, tenantid, tenantname, propertycode, unitcode, amount, mode, "", "",
                         ReportSupport.text(mpesacode), ReportSupport.text(bankref), SessionManager.get(this).getOwnerId()},
-                "Payment saved.", "Could not save the payment.");
+                "Payment saved.", "Couldn't save the payment. Try again.");
     }
 }

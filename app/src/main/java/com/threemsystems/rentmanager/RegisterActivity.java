@@ -64,11 +64,11 @@ public class RegisterActivity extends AppCompatActivity {
         String confirm = textOf(confirmPassword);
 
         if (!ReportSupport.filled(identifier, phone, ownerNames, ownerAddress, type, pass, confirm)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
-        if (pass.length() < 6) {
-            UiNotifier.snack(this, "Password must be at least 6 characters.");
+        if (pass.length() < 8) {
+            UiNotifier.snack(this, "Password must be at least 8 characters.");
             return;
         }
         if (!pass.equals(confirm)) {
@@ -93,7 +93,7 @@ public class RegisterActivity extends AppCompatActivity {
                     startActivity(login);
                     finish();
                 } else {
-                    UiNotifier.snack(RegisterActivity.this, UiNotifier.userMessage(result, "Registration failed. Try again."));
+                    UiNotifier.snack(RegisterActivity.this, UiNotifier.userMessage(result, "Couldn't create your account. Try again."));
                 }
             }
 

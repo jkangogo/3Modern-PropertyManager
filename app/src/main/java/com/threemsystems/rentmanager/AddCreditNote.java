@@ -76,6 +76,6 @@ public class AddCreditNote extends AppCompatActivity {
                 new String[]{"tenant_identifier", "property_code", "unit_code", "amount", "nDate", "mode", "refno", "description"},
                 new String[]{tenantId, getIntent().getStringExtra(EXTRA_PROPERTY), getIntent().getStringExtra(EXTRA_UNIT),
                         value, creditDate, ReportSupport.selectedText(mode), ReportSupport.text(ref), ReportSupport.text(desc)},
-                "Credit note saved.", "Could not save the credit note.");
+                "Credit note saved.", "Couldn't save the credit note. Try again.");
     }
 }

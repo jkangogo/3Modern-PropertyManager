@@ -31,6 +31,19 @@ public class ApiClient {
     }
 
     public void post(Activity activity, String url, String[] fields, String[] data, Callback callback) {
+        post(activity, url, fields, data, callback, true);
+    }
+
+    /**
+     * For calls that move money or create something at the bank (transfers, payment links):
+     * never resent automatically. A timed-out request may still have reached the bank, and a
+     * silent second attempt could send the money twice.
+     */
+    public void postOnce(Activity activity, String url, String[] fields, String[] data, Callback callback) {
+        post(activity, url, fields, data, callback, false);
+    }
+
+    private void post(Activity activity, String url, String[] fields, String[] data, Callback callback, boolean retry) {
         Map<String, String> params = new HashMap<>();
         if (fields != null && data != null) {
             int count = Math.min(fields.length, data.length);
@@ -58,7 +71,7 @@ public class ApiClient {
             }
         };
         request.setShouldCache(false);
-        request.setRetryPolicy(new DefaultRetryPolicy(20000, 1, 1f));
+        request.setRetryPolicy(retry ? new DefaultRetryPolicy(20000, 1, 1f) : new DefaultRetryPolicy(45000, 0, 1f));
         if (activity != null) {
             request.setTag(activity.getClass().getName());
         }

@@ -49,7 +49,7 @@ public class ResetPassword extends AppCompatActivity {
         String confirm = textOf(ConfrmNewPassword);
 
         if (!ReportSupport.filled(userName, current, next, confirm)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         if (!next.equals(confirm)) {
@@ -84,7 +84,7 @@ public class ResetPassword extends AppCompatActivity {
                             return;
                         }
                         wipeSecrets();
-                        UiNotifier.snack(ResetPassword.this, UiNotifier.userMessage(result, "Could not change password."));
+                        UiNotifier.snack(ResetPassword.this, UiNotifier.userMessage(result, "Couldn't change your password. Try again."));
                     }
 
                     @Override

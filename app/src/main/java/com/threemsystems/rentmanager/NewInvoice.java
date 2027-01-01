@@ -75,13 +75,13 @@ public class NewInvoice extends AppCompatActivity {
         String type = ReportSupport.selectedText(invoiceType);
         String electric = ReportSupport.filled(ReportSupport.moneyInput(electBill)) ? ReportSupport.moneyInput(electBill) : "0.00";
         if (!ReportSupport.filled(Invoice_month, tenantid, tenantname, propertycode, unitcode, fee, rent, type)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         ReportSupport.submit(this, progressBar, save, "createtenant_invoice.php",
                 new String[]{"tenant_identifier", "property_code", "unit_code", "rent_payable", "invoice_month",
                         "waterbill", "electricbill", "servicefee", "invoice_id"},
                 new String[]{tenantid, propertycode, unitcode, rent, Invoice_month, "0", electric, fee, ""},
-                "Invoice created.", "Could not create the invoice.");
+                "Invoice created.", "Couldn't create the invoice. Try again.");
     }
 }

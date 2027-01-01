@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<HorizontalScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The empty-state text sits outside the sideways-scrolling table so it stays centred on screen. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<HorizontalScrollView
     android:id="@+id/reportScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -44,11 +49,16 @@
                 android:overScrollMode="never"
                 android:paddingBottom="12dp" />
 
-            <TextView
-                android:id="@+id/reportEmpty"
-                style="@style/Widget.PManager.EmptyState"
-                android:layout_gravity="center"
-                android:text="Nothing to show yet" />
         </FrameLayout>
     </LinearLayout>
 </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/reportEmpty"
+        style="@style/Widget.PManager.EmptyState"
+        android:layout_gravity="center"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:text="Nothing to show yet" />
+</FrameLayout>

@@ -7,6 +7,9 @@ public class Config {
     // Equity/Jenga bank-payment module (shared with the web app).
     private final String EQUITY_URL = "https://3modernsystems.co.ke/threepmanager/server/equity/";
 
+    // KCB Buni module (outbound transfers), next to the Equity one.
+    private final String KCB_URL = "https://3modernsystems.co.ke/threepmanager/server/kcb/";
+
     private Config() {}
 
     public static Config getInstance() {
@@ -19,5 +22,9 @@ public class Config {
 
     public String getEQUITYURL() {
         return EQUITY_URL;
+    }
+
+    public String getKCBURL() {
+        return KCB_URL;
     }
 }

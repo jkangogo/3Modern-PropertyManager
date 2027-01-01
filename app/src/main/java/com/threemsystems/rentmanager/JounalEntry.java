@@ -69,7 +69,7 @@ public class JounalEntry extends AppCompatActivity {
         String payAmount = ReportSupport.moneyInput(amount);
         String reason = ReportSupport.selectedText(Reason_spn);
         if (!ReportSupport.filled(Action_date, tenantid, tenantname, propertycode, unitcode, payAmount, reason)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         String statement = statementid == null ? "" : statementid;
@@ -77,6 +77,6 @@ public class JounalEntry extends AppCompatActivity {
                 new String[]{"statement_id", "action_date", "statement_identifier", "tenant_identifier",
                         "description", "amount", "balance", "transaction_id", "payment_id"},
                 new String[]{statement, Action_date, tenantid, tenantname, propertycode, unitcode, payAmount, reason, ""},
-                "Journal entry saved.", "Could not save the journal entry.");
+                "Journal entry saved.", "Couldn't save the journal entry. Try again.");
     }
 }

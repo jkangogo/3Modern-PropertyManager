@@ -59,12 +59,12 @@ public class NewExpenditure extends AppCompatActivity {
         String payAmount = ReportSupport.moneyInput(amount);
         String mode = ReportSupport.selectedText(paymentMode);
         if (!ReportSupport.filled(Pay_date, propertycode, payeeName, payAmount, mode)) {
-            UiNotifier.snack(this, "All fields are required.");
+            UiNotifier.snack(this, "Fill in all the required fields.");
             return;
         }
         ReportSupport.submit(this, progressBar, save, "save_rentalExpenditure.php",
                 new String[]{"payment_date", "pay_refno", "mobilemoneycode", "payeeExp", "payment_amount", "pay_mode", "expense_desc", "property_code"},
                 new String[]{Pay_date, ReportSupport.text(payRef), ReportSupport.text(mobilecode), payeeName, payAmount, mode, ReportSupport.text(description), propertycode},
-                "Expense saved.", "Could not save the expense.");
+                "Expense saved.", "Couldn't save the expense. Try again.");
     }
 }
