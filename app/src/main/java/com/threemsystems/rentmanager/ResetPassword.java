@@ -74,7 +74,7 @@ public class ResetPassword extends AppCompatActivity {
         setBusy(true);
         String[] field = {"usn", "cpswd", "npswd", "confirm_password"};
         String[] data = {userName, current, next, confirm};
-        ApiClient.get().post(ResetPassword.this, Config.getInstance().getSERVERURL() + "save_changePassword.php", field, data,
+        ApiClient.get().postOnce(ResetPassword.this, Config.getInstance().getSERVERURL() + "save_changePassword.php", field, data,
                 new ApiClient.Callback() {
                     @Override
                     public void onSuccess(String result) {

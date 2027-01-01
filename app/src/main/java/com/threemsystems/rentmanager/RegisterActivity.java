@@ -80,7 +80,7 @@ public class RegisterActivity extends AppCompatActivity {
         Submit.setEnabled(false);
         String[] field = {"owner_identifier", "owner_tel", "owner_names", "owner_address", "owner_type", "owner_id", "npswd", "confirm_password"};
         String[] data = {identifier, phone, ownerNames, ownerAddress, type, "", pass, confirm};
-        ApiClient.get().post(RegisterActivity.this, conf.getSERVERURL() + "save_new_owner.php", field, data, new ApiClient.Callback() {
+        ApiClient.get().postOnce(RegisterActivity.this, conf.getSERVERURL() + "save_new_owner.php", field, data, new ApiClient.Callback() {
             @Override
             public void onSuccess(String result) {
                 progressBar.setVisibility(android.view.View.GONE);

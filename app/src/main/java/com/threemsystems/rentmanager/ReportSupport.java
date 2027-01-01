@@ -361,7 +361,7 @@ public final class ReportSupport {
         String word = firstWord(description);
         return "Invoice".equals(word) || "Bouncing".equals(word) || "Service".equals(word)
                 || "Electricity".equals(word) || "Water".equals(word) || "Old".equals(word)
-                || "Under".equals(word);
+                || "Under".equals(word) || "Debit".equals(word) || "Invalided".equals(word);
     }
 
     public static boolean isCreditDescription(String description) {
@@ -403,7 +403,7 @@ public final class ReportSupport {
                 .setTitle(title)
                 .setMessage(message)
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton(confirmLabel, (dialog, which) -> ApiClient.get().post(activity,
+                .setPositiveButton(confirmLabel, (dialog, which) -> ApiClient.get().postOnce(activity,
                         Config.getInstance().getSERVERURL() + endpoint, field, data, new ApiClient.Callback() {
                             @Override
                             public void onSuccess(String result) {
@@ -514,7 +514,7 @@ public final class ReportSupport {
         if (save != null) {
             save.setEnabled(false);
         }
-        ApiClient.get().post(activity, Config.getInstance().getSERVERURL() + endpoint, field, data, new ApiClient.Callback() {
+        ApiClient.get().postOnce(activity, Config.getInstance().getSERVERURL() + endpoint, field, data, new ApiClient.Callback() {
             @Override
             public void onSuccess(String result) {
                 if (progress != null) {

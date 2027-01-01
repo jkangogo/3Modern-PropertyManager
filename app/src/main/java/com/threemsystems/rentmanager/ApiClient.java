@@ -35,9 +35,8 @@ public class ApiClient {
     }
 
     /**
-     * For calls that move money or create something at the bank (transfers, payment links):
-     * never resent automatically. A timed-out request may still have reached the bank, and a
-     * silent second attempt could send the money twice.
+     * For everything that saves, sends or moves money: never resent automatically. A timed-out
+     * request may still have reached the server, and a silent second attempt could post it twice.
      */
     public void postOnce(Activity activity, String url, String[] fields, String[] data, Callback callback) {
         post(activity, url, fields, data, callback, false);
@@ -58,7 +57,7 @@ public class ApiClient {
                 result -> deliverSuccess(ref, callback, result),
                 error -> {
                     VolleyErrors.signOutIfExpired(ref == null ? null : ref.get(), error);
-                    deliverError(ref, callback, VolleyErrors.message(error));
+                    deliverError(ref, callback, retry ? VolleyErrors.message(error) : VolleyErrors.saveMessage(error));
                 }) {
             @Override
             protected Map<String, String> getParams() {

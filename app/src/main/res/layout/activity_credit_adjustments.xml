@@ -108,6 +108,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvCrActionLabel"
                         style="@style/Widget.PManager.FilterLabel"
                         android:text="Action" />
 

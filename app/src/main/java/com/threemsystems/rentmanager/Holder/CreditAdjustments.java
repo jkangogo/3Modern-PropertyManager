@@ -32,9 +32,10 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Tenant credit positions on the rent statement, and posting a credit note (web: Credit Adjustments). */
+/** Tenant credit positions on the rent statement, and posting a credit or debit note (web: Credit Adjustments). */
 public class CreditAdjustments extends AppCompatActivity {
-    private static final String ACTION_POST = "Post credit note";
+    private static final String ACTION_CREDIT = "Post credit note";
+    private static final String ACTION_DEBIT = "Post debit note";
     private Spinner spnProperty, spnShow;
     private TextView summary;
     private final ArrayList<spinnerItems> properties = new ArrayList<>();
@@ -88,16 +89,20 @@ public class CreditAdjustments extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
-        ReportSupport.bindActionSpinner(spnAction, Arrays.asList(ACTION_POST), new AdapterView.OnItemSelectedListener() {
+        ReportSupport.bindActionSpinner(spnAction, Arrays.asList(ACTION_CREDIT, ACTION_DEBIT), new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                postCreditNote();
+                postNote(ACTION_DEBIT.equals(ReportSupport.selectedAction(parent)));
             }
 
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
+        if (!SessionManager.get(this).canManagePortfolio()) { // staff and administrators view only
+            spnAction.setVisibility(View.GONE);
+            findViewById(R.id.tvCrActionLabel).setVisibility(View.GONE);
+        }
         ReportSupport.onItem(spnProperty, item -> {
             ready = true;
             load();
@@ -169,7 +174,7 @@ public class CreditAdjustments extends AppCompatActivity {
         table.setRows(rows);
     }
 
-    private void postCreditNote() {
+    private void postNote(boolean debit) {
         HashMap<String, String> row = table.selectedRow();
         if (row == null || !ReportSupport.filled(row.get("tenant_identifier"))) {
             UiNotifier.snack(this, "Tap the tenant first.");
@@ -182,6 +187,7 @@ public class CreditAdjustments extends AppCompatActivity {
         intent.putExtra(AddCreditNote.EXTRA_UNIT, row.get("unit_code"));
         intent.putExtra(AddCreditNote.EXTRA_UNIT_NAME, row.get("unit"));
         intent.putExtra(AddCreditNote.EXTRA_BALANCE, row.get("balance"));
+        intent.putExtra(AddCreditNote.EXTRA_DEBIT, debit);
         startActivity(intent);
     }
 }

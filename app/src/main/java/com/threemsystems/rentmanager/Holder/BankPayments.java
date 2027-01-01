@@ -477,7 +477,7 @@ public class BankPayments extends AppCompatActivity {
                 .setPositiveButton("Dismiss", (d, w) -> {
                     String[] fields = {"action", "event_id", "user", "reason"};
                     String[] data = {"dismiss", row.get("event_id"), username, "dismissed from mobile"};
-                    ApiClient.get().post(this, conf.getEQUITYURL() + "assign.php", fields, data, new ApiClient.Callback() {
+                    ApiClient.get().postOnce(this, conf.getEQUITYURL() + "assign.php", fields, data, new ApiClient.Callback() {
                         @Override
                         public void onSuccess(String result) {
                             UiNotifier.snack(BankPayments.this, UiNotifier.jsonSuccess(result)
@@ -537,7 +537,7 @@ public class BankPayments extends AppCompatActivity {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
             String[] fields = {"action", "event_id", "tenant_identifier", "owner_identifier", "remember_payer", "user"};
             String[] data = {"assign", row.get("event_id"), tenantId, ownerId, remember.isChecked() ? "1" : "0", username};
-            ApiClient.get().post(this, conf.getEQUITYURL() + "assign.php", fields, data, new ApiClient.Callback() {
+            ApiClient.get().postOnce(this, conf.getEQUITYURL() + "assign.php", fields, data, new ApiClient.Callback() {
                 @Override
                 public void onSuccess(String result) {
                     if (UiNotifier.jsonSuccess(result)) {

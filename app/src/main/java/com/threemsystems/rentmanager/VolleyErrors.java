@@ -23,6 +23,13 @@ public final class VolleyErrors {
         return "The server returned an error. Try again.";
     }
 
+    /** As {@link #message}, for a save: after a timeout it may or may not have gone through. */
+    public static String saveMessage(VolleyError error) {
+        return error instanceof TimeoutError
+                ? "The server took too long to reply. This may still have gone through, so check before trying again."
+                : message(error);
+    }
+
     private static final String EXPIRED = "Your session has expired. Sign in again.";
 
     /** The server answers 401 when the login token is missing or older than its seven days. */
