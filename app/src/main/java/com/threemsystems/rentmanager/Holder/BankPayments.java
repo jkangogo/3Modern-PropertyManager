@@ -415,7 +415,7 @@ public class BankPayments extends AppCompatActivity {
         if (status == null || status.isEmpty()) {
             return "-";
         }
-        switch (status.toUpperCase()) {
+        switch (status.toUpperCase(java.util.Locale.ROOT)) {
             case "PENDING":
                 return "Pending";
             case "ACCEPTED":

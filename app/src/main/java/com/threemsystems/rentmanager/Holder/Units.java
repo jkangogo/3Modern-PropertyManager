@@ -221,11 +221,11 @@ public class Units extends AppCompatActivity {
 
     private void showFilteredUnits() {
         unitList.clear();
-        String query = unitNameQuery == null ? "" : unitNameQuery.trim().toLowerCase();
+        String query = unitNameQuery == null ? "" : unitNameQuery.trim().toLowerCase(java.util.Locale.ROOT);
         int n = 0;
         for (HashMap<String, String> item : allUnits) {
             String name = item.get("unit");
-            if (query.isEmpty() || (name != null && name.toLowerCase().contains(query))) {
+            if (query.isEmpty() || (name != null && name.toLowerCase(java.util.Locale.ROOT).contains(query))) {
                 HashMap<String, String> row = new HashMap<>(item);
                 row.put("#", String.valueOf(++n));
                 unitList.add(row);
