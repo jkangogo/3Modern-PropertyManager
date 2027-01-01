@@ -14,7 +14,7 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.Calendar;
 
-/** Posts a credit note (reduces one tenant's rent balance) or a debit note (adds a charge). Opened from Credit adjustments. */
+/** Posts a credit note (reduces one tenant's rent balance) or a debit note (adds a charge). Opened from Credit & debit notes. */
 public class AddCreditNote extends AppCompatActivity {
     public static final String EXTRA_TENANT_ID = "tenant_identifier";
     public static final String EXTRA_TENANT_NAME = "tenant_name";

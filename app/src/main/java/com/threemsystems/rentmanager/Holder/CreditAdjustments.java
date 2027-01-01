@@ -32,7 +32,7 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Tenant credit positions on the rent statement, and posting a credit or debit note (web: Credit Adjustments). */
+/** Tenant credit positions on the rent statement, and posting a credit or debit note (web: Credit & Debit Notes). */
 public class CreditAdjustments extends AppCompatActivity {
     private static final String ACTION_CREDIT = "Post credit note";
     private static final String ACTION_DEBIT = "Post debit note";

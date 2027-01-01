@@ -193,7 +193,7 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCreditAdjustments"
                         style="@style/Widget.PManager.Tile"
-                        android:text="Credit adjustments"
+                        android:text="Credit &amp; debit notes"
                         app:icon="@drawable/ic_tile_credit"
                         app:layout_columnWeight="1"
                         app:layout_gravity="fill_horizontal" />

@@ -19,7 +19,7 @@
         <TextView
             android:id="@+id/toolbar_title"
             style="@style/Widget.PManager.ToolbarTitle"
-            android:text="Credit adjustments" />
+            android:text="Credit &amp; debit notes" />
     </androidx.appcompat.widget.Toolbar>
 
     <com.google.android.material.card.MaterialCardView
